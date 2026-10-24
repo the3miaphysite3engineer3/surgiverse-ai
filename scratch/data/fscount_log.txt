@@ -1,0 +1,14 @@
+embedding_runs: 1
+embedding_videos: 159
+embeddings: 4963
+surgmotion_clips: 22
+surgmotion_entities: 191
+tester_feedback: 1
+todos: 1
+users: 1
+validation_tasks: 5
+video_transcripts: 37
+{"id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip0[0-64)", "fields": ["caption", "caption_detailed", "clip_id", "corpus", "dim", "embedding", "embedding_model", "end_s", "evidence_n_frames", "source", "start_s", "thumb_url", "uploaded_at", "vec_dtype", "vec_f32_b64", "vector_attached_at", "video_id", "window"], "caption_detailed": {"present": true, "type": "str", "len": 72, "preview": "The video segment is from an ear, nose, and throat procedure on YouTube."}, "vec_f32_b64": {"present": true, "type": "str", "len": 5464, "decoded_bytes": 4096, "decoded_floats": 1024}, "embedding": {"present": true, "type": "Vector"}, "vector_field_sizes": {"vec_f32_b64": 5464, "thumb_url": 163}}
+{"id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip10[640-704)", "fields": ["caption", "caption_detailed", "clip_id", "corpus", "dim", "embedding", "embedding_model", "end_s", "evidence_n_frames", "source", "start_s", "thumb_url", "uploaded_at", "vec_dtype", "vec_f32_b64", "vector_attached_at", "video_id", "window"], "caption_detailed": {"present": true, "type": "str", "len": 47, "preview": "This is an ear, nose, and throat video segment."}, "vec_f32_b64": {"present": true, "type": "str", "len": 5464, "decoded_bytes": 4096, "decoded_floats": 1024}, "embedding": {"present": true, "type": "Vector"}, "vector_field_sizes": {"vec_f32_b64": 5464, "thumb_url": 167}}
+{"id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip11[704-768)", "fields": ["caption", "caption_detailed", "clip_id", "corpus", "dim", "embedding", "embedding_model", "end_s", "evidence_n_frames", "source", "start_s", "thumb_url", "uploaded_at", "vec_dtype", "vec_f32_b64", "vector_attached_at", "video_id", "window"], "caption_detailed": {"present": true, "type": "str", "len": 40, "preview": "This is an otolaryngology video segment."}, "vec_f32_b64": {"present": true, "type": "str", "len": 5464, "decoded_bytes": 4096, "decoded_floats": 1024}, "embedding": {"present": true, "type": "Vector"}, "vector_field_sizes": {"vec_f32_b64": 5464, "thumb_url": 167}}
+WROTE C:\Users\HP DRAGONFLY\Downloads\SurgiVerse\ai\firestore_counts.json

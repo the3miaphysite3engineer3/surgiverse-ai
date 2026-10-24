@@ -1,0 +1,1 @@
+[{"id": 1, "concept": "grasper", "canon": "grasper", "score": 0.98, "bbox": [55.2, 0.1, 1842.6, 774.4], "centroid": [0.4942, 0.3585], "area_frac": 0.6675, "avg_rgb": [138, 141, 147]}, {"id": 2, "concept": "liver", "canon": "liver", "score": 0.957, "bbox": [22.7, 391.4, 1904.1, 1079.5], "centroid": [0.5018, 0.681], "area_frac": 0.6243, "avg_rgb": [117, 74, 57]}]

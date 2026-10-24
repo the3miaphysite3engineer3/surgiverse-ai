@@ -1,0 +1,204 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Evidence-Grounded Surgical Video QA: A Controlled Retrieval Ablation Protocol Over a Frozen Surgical Encoder}
+
+\author{\IEEEauthorblockN{SurgiVerse Research Cluster}
+\IEEEauthorblockA{Corresponding author: living draft, CCECE 2027 target\\
+Methods-and-protocol draft: no results reported, validation in progress.}}
+\maketitle
+
+\begin{abstract}
+Surgical video foundation models such as SurgMotion excel at short-clip visual
+representation but cannot answer questions, cite evidence, or reason over full
+procedures. We study \textit{SurgVideoRAG}, a retrieval-augmented system that uses a
+frozen surgical encoder as its visual memory and a reasoning layer for
+evidence-grounded video question answering. This paper defines the core
+retrieval ablation the design hinges on: \textbf{caption-mediated retrieval
+(Strategy~1) vs.\ a learned shared text--video space (Strategy~2) vs.\
+training-free bridge-plus-rerank (Strategy~3)}, with a leakage-proof,
+case-level evaluation protocol over SSG-QA question--clip pairs (pure
+text-to-clip retrieval; Recall@1/5/10, MRR, temporal IoU, paired-bootstrap
+confidence intervals). We specify the benchmark construction, the
+surrogate-to-real embedding swap-in path, and the validation criteria that must
+be met before any comparative claim is reported. No retrieval results are
+reported at this stage: pilot runs exist but validation is incomplete, and this
+draft makes no claim about which strategy wins. The pilot codebase and protocol
+are released with this draft.
+\end{abstract}
+
+\begin{IEEEkeywords}
+surgical video understanding; video retrieval; retrieval-augmented generation;
+surgical question answering; foundation models
+\end{IEEEkeywords}
+
+\section{Introduction}
+Foundation models for surgical video (e.g.\ SurgMotion, a V-JEPA2-style encoder
+pretrained on SurgMotion-15M) are evaluated as \textit{frozen visual
+representation models}: phase recognition, triplet detection, skill scoring,
+segmentation, depth. They produce spatiotemporal embeddings, not answers. A
+clinician asking ``show me the moment the grasper retracted the gallbladder and
+why it matters'' needs three things such encoders lack: (i) long-horizon
+reasoning over full cases, (ii) cited visual evidence with timestamps, and
+(iii) generalization to rare or unseen procedures without retraining.
+
+Retrieval-augmented video understanding (SurgVideoRAG) addresses this by
+pairing a frozen surgical encoder (visual memory) with dense retrieval and a
+reasoning decoder. The open scientific question is \textit{how text queries
+should reach video}: through an intermediate caption, through a learned shared
+space, or through a pretrained bridge plus surgical reranking. This paper
+defines that ablation as a controlled protocol \textit{before} spending on
+LLM inference, following the principle that retrieval must be validated
+independently of generation. No results are reported here; validation is in progress.
+
+\textbf{Claim scope.} We do \textit{not} claim universal superiority over
+SurgMotion. Our hypothesis: a retrieval-augmented system over a frozen surgical
+encoder is more effective for evidence-grounded surgical video QA and temporal
+retrieval under long-context and unseen-procedure conditions, while the frozen
+encoder remains superior for dense perception. The protocol below isolates the
+retrieval half of that hypothesis for independent validation. No results are reported here; validation is in progress.
+
+\section{Related Work}
+\textbf{Surgical video encoders.} SurgMotion \cite{surgmotion} (V-JEPA with
+motion-guided latent prediction, affinity self-distillation, and feature-diversity
+regularization; SurgMotion-15M: 45,757 videos, 3,658 hours, 50 sources, 13 regions;
+up to 1.01B parameters) leads 13 baselines across 17 benchmarks: 91.05\% accuracy
+on Cholec80, 86.37\% on AutoLaparo, 39.54\% mAP-IVT on CholecT50, MAE 2.649 on
+JIGSAWS. These numbers use frozen-encoder \textit{supervised attentive probing}
+(16-hyperparameter search, best reported) --- the exact ``SurgMotion+QA head''
+paradigm our protocol matches. The public ViT-L checkpoint (the encoder used here)
+is a frozen, non-text-aligned video embedding model. Benchmark figures label the
+family UniSurg; we use the public SurgMotion release. Pretraining contains
+\textit{no dedicated ENT}: the closest domains are endonasal pituitary
+(neurosurgery bucket) and private bronchoscopy, so our 37-procedure ear/sinus/larynx
+corpus is genuinely out-of-distribution.
+
+\textbf{Surgical VQA and reasoning.} SurgRAW (multi-agent CoT, SurgCOTBench),
+SSG-VQA (scene-graph VQA on CholecT45/Cholec80), PSI-AVA/TAPIR, EndoVis-VQA.
+SurgVLP/HecVL/PeskaVLP learn joint image--text spaces from narrated lectures.
+
+\textbf{Retrieval-augmented video.} Generic Video-RAG assembles ASR/OCR/detection
+channels and grounds an LLM. Our system (see companion report) replaces OCR with
+a symbolic instrument--phase knowledge-graph channel and adds domain profiles
+(e.g.\ laparoscopic $\rightarrow$ ENT/myringotomy with no retraining).
+
+\section{Method: Three Retrieval Strategies}
+Let $v$ be a video clip with frozen encoder embedding
+$E(v) \in \mathbb{R}^{d_v}$ and $q$ a text query with text embedding
+$E(q) \in \mathbb{R}^{d_t}$.
+
+\textbf{Strategy~1 (separate spaces, zero training).} Index independently
+generated clip captions $c(v)$; retrieve by $\cos(E_{\text{text}}(q),
+E_{\text{text}}(c(v)))$. The query never touches the video representation.
+
+\textbf{Strategy~2 (learned alignment, our contribution).} Freeze both
+encoders; train projections $z_v = P_v(E(v))$, $z_q = P_q(E(q))$ with symmetric
+InfoNCE over in-batch negatives:
+\begin{equation}
+\mathcal{L} = \tfrac{1}{2}(\mathcal{L}_{q\to v} + \mathcal{L}_{v\to q}).
+\end{equation}
+Embeddings are precomputed once; alignment training is cheap (CPU/single GPU).
+
+\textbf{Strategy~3 (bridge + surgical rerank, no training).} A general
+video--text similarity shortlists top-$N$ clips; the frozen surgical features
+rerank: $\alpha \cdot s_{\text{caption}} + (1-\alpha)\cdot s_{\text{visual}}$.
+
+\textbf{Baselines.} Random retrieval, uniform temporal sampling, and (in the
+full protocol) video-only/text-only ablations, encoder-matched SurgMotion+QA
+head, and clinician reference with inter-rater agreement.
+
+\section{Benchmark Construction}
+From local SSG-QA annotations (CholecT45-derived, CC BY-NC-SA 4.0) we derive
+question--clip pairs: each frame file contributes a \textit{clip} (1\,s span)
+with a caption built from perception-only QAs (tools/anatomy present) and a set
+of \textit{queries} (count/exist/color/spatial/component QAs). Captions thus
+under-specify subtle detail \textit{by design}, mirroring real caption
+weakness; the frozen visual vector is built from all QAs of the frame, mirroring
+a surgical encoder that sees what captions miss. Queries are stratified into
+\textit{common} vs.\ \textit{subtle-or-rare} (compositional/spatial or
+low-frequency answers).
+
+\textbf{Splits are case-level (VID-level):} test videos are isolated from both
+training \textit{and} the retrieval index. Metrics: Recall@1/5/10, MRR, median
+rank, temporal IoU of top-1 spans, plus paired-bootstrap 95\% CIs for
+Recall@5 differences.
+
+\textbf{Surrogate disclosure.} Pilot runs use TF-IDF (stand-in for
+Contriever) and a fixed-random-projection encoder (stand-in for SurgMotion);
+results are withheld pending completed validation. Sec.~\ref{sec:real} gives
+the swap-in path to real checkpoints, already
+wired as \texttt{encoders.load\_real\_embeddings()}; each reported run will
+state explicitly whether it used surrogate or real embeddings.
+
+\section{Validation status}
+No retrieval results are reported in this draft. Pilot runs have been executed
+during development, but validation is incomplete and no comparative claim is
+made here --- not about Strategy~1 vs.\ Strategy~2 vs.\ Strategy~3, in- or
+cross-case, on surrogate or real embeddings. The protocol that validation must
+satisfy is fixed above: case-level (VID-level) splits isolating test videos
+from training \textit{and} the retrieval index, Recall@1/5/10, MRR, temporal
+IoU, and paired-bootstrap 95\% confidence intervals on Recall@5 differences,
+with surrogate-versus-real embedding status stated per run. Strategy~2's
+anticipated requirements (stronger text encoder, more paired clips, hard
+negatives, larger effective batches) are design hypotheses to be tested, not
+findings. Results will be reported against this protocol in a revision.
+
+\section{Discussion}
+\textbf{Status:} Strategy~3 is implemented as a training-free prototype
+needing zero paired data; whether it outperforms caption-only and naive
+baselines awaits completed validation.
+\textbf{What Strategy~2 will need if the anticipated gaps confirm:} a stronger
+text encoder (Contriever/clinical),
+more paired question--clip data (all 50 local VIDs; Cholec80/PitVis phases;
+CholecT50 triplets; operative transcripts), hard negatives (same
+instrument/different action, adjacent clips, cross-case lookalikes), and a
+memory queue for larger effective batches. \textbf{What we report honestly:}
+frozen-encoder dense perception (segmentation, depth, short-clip recognition)
+remains SurgMotion territory; our scope is evidence-grounded QA and temporal
+retrieval.
+
+\label{sec:real}
+\textbf{Path to real embeddings.} The codebase consumes raw numpy matrices, so
+the real SurgMotion ViT-L checkpoint (gated, via HF token) and real text
+embeddings drop in without other changes; the hosted smoke kernel verifies
+checkpoint load and records the true embedding dimension for the projection
+heads. Retrieval is re-evaluated \textit{before} any LLM spend, per protocol.
+
+\section{Conclusion}
+We define the core ablation of a retrieval-augmented surgical video QA system:
+caption-mediated retrieval (S1), learned text--video alignment (S2), and
+training-free bridge-plus-rerank (S3), together with a leakage-proof evaluation
+protocol and a surrogate-to-real embedding path. This draft reports the design,
+benchmark construction, and validation protocol; it makes no claim about which
+strategy wins, pending completed validation. The pilot code and protocol are
+released with this draft.
+
+\begin{thebibliography}{00}
+\bibitem{surgmotion} J.~Wu et al., SurgMotion: a video-native foundation model
+for universal understanding of surgical videos, arXiv:2602.05638, 2026.
+Code: github.com/CAIR-HKISI/SurgMotion.
+\bibitem{surgraw} C.~H.~Low et al., SurgRAW: multi-agent workflow with chain-of-thought reasoning for robotic surgical video analysis, IEEE RA-L, 2026.
+\bibitem{ssgvqa} K.~Yuan et al., Advancing surgical VQA with scene graph knowledge (SSG-VQA), IJCARS, 2024.
+\bibitem{psitapir} N.~Valderrama et al., Towards holistic surgical scene understanding (PSI-AVA/TAPIR), MICCAI, 2022.
+\bibitem{surgvlp} K.~Yuan et al., Learning multi-modal representations by watching hundreds of surgical video lectures (SurgVLP), MedIA, 2025.
+\bibitem{hecvl} K.~Yuan et al., HecVL: hierarchical video-language pretraining, MICCAI, 2024.
+\bibitem{peskavlp} K.~Yuan et al., Procedure-aware surgical video-language pretraining (PeskaVLP), NeurIPS, 2024.
+\bibitem{sam2} N.~Ravi et al., SAM 2: segment anything in images and videos, Meta AI, 2024.
+\bibitem{surgsam2} H.~Liu et al., Surgical SAM 2, NeurIPS Workshop AIM-FM, 2024.
+\bibitem{contriever} G.~Izacard et al., Unsupervised dense retrieval with contrastive learning, 2021.
+\bibitem{faiss} J.~Johnson et al., Billion-scale similarity search with GPUs, 2019.
+\bibitem{whisper} A.~Radford et al., Robust speech recognition via large-scale weak supervision, 2022.
+\bibitem{cholect50} C.~I.~Nwoye et al., Rendezvous: attention for surgical action triplets, MedIA, 2022.
+\bibitem{cholec80} A.~P.~Twinanda et al., EndoNet, IEEE TMI, 2017.
+\end{thebibliography}
+
+\end{document}

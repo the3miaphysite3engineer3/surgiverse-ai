@@ -1,0 +1,13 @@
+{
+ "id": "georgtawadrous/endoscapes-qa",
+ "title": "Endoscapes qa",
+ "code_file": "endoscapes_qa.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "true",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

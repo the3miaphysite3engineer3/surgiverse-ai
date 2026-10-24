@@ -1,0 +1,268 @@
+7.4s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 3 0.00s - to python to disable frozen modules.
+7.4s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.1s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.1s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.1s 7 0.00s - to python to disable frozen modules.
+8.1s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.5s 9 $ /usr/bin/python3 -m pip install -q google-generativeai
+14.3s 10 $ /usr/bin/python3 -m pip install -q decord
+18.9s 11 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 73.5 MB/s eta 0:00:00
+18.9s 12 
+18.9s 13 $ /usr/bin/python3 -m pip install -q ffmpeg-python
+22.8s 14 $ /usr/bin/python3 -m pip install -q torchaudio
+26.6s 15 $ /usr/bin/python3 -m pip install -q faiss-cpu
+31.6s 16 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.5/18.5 MB 79.9 MB/s eta 0:00:00
+31.6s 17 
+31.6s 18 $ /usr/bin/python3 -m pip install -q spacy
+35.5s 19 $ /usr/bin/python3 -m pip install -q networkx
+39.3s 20 $ /usr/bin/python3 -m pip install -q Pillow
+43.1s 21 $ /usr/bin/python3 -m pip install -q transformers
+47.0s 22 $ /usr/bin/python3 -m pip install -q accelerate
+50.9s 23 $ /usr/bin/python3 -m pip install -q sentencepiece
+54.7s 24 $ /usr/bin/python3 -m pip install -q langchain
+58.6s 25 $ /usr/bin/python3 -m pip install -q langchain-community
+68.6s 26 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 58.1 MB/s eta 0:00:00
+68.6s 27 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 41.2 MB/s eta 0:00:00
+68.6s 28 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 557.4/557.4 kB 28.8 MB/s eta 0:00:00
+68.6s 29 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 4.8 MB/s eta 0:00:00
+68.6s 30 
+68.6s 31 $ /usr/bin/python3 -m pip install -q langchain-google-genai
+72.9s 32 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.4/69.4 kB 3.8 MB/s eta 0:00:00
+72.9s 33 
+72.9s 34 $ /usr/bin/python3 -m pip install -q sentence-transformers
+76.9s 35 $ /usr/bin/python3 -m pip install -q beautifulsoup4
+80.6s 36 $ /usr/bin/python3 -m pip install -q lxml
+84.4s 37 $ /usr/bin/python3 -m pip install -q openai
+88.3s 38 $ /usr/bin/python3 -m pip install -q gdown
+92.1s 39 $ /usr/bin/python3 -m pip install -q monai
+99.0s 40 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 68.9 MB/s eta 0:00:00
+99.0s 41 
+99.0s 42 $ /usr/bin/python3 -m pip install -q hydra-core
+103.2s 43 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 154.7/154.7 kB 7.8 MB/s eta 0:00:00
+103.2s 44 
+103.2s 45 $ /usr/bin/python3 -m pip install -q iopath
+109.7s 46 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.2/42.2 kB 2.1 MB/s eta 0:00:00
+109.7s 47 
+109.7s 48 $ /usr/bin/python3 -m pip install -q mmengine
+114.6s 49 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.8/46.8 kB 2.7 MB/s eta 0:00:00
+114.6s 50 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 452.7/452.7 kB 21.0 MB/s eta 0:00:00
+114.6s 51 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 256.2/256.2 kB 15.6 MB/s eta 0:00:00
+114.6s 52 
+114.6s 53 $ /usr/bin/python3 -m pip install -q ftfy
+118.6s 54 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 2.5 MB/s eta 0:00:00
+118.6s 55 
+118.6s 56 $ /usr/bin/python3 -m pip install -q regex
+122.5s 57 $ /usr/bin/python3 -m pip install -q open_clip_torch
+126.9s 58 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 44.7 MB/s eta 0:00:00
+126.9s 59 
+126.9s 60 $ /usr/bin/python3 -m pip install -q timm
+130.8s 61 $ /usr/bin/python3 -m pip install -q einops
+134.7s 62 $ /usr/bin/python3 -m pip install -q fvcore
+141.2s 63 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.2/50.2 kB 2.8 MB/s eta 0:00:00
+141.2s 64 
+141.2s 65 $ pip install --no-deps git+https://github.com/openai/CLIP.git
+141.2s 66 $ /usr/bin/python3 -m pip install -q --no-deps git+https://github.com/openai/CLIP.git
+145.9s 67 $ git clone https://github.com/CAMMA-public/SurgVLP.git
+145.9s 68 $ git clone -q https://github.com/CAMMA-public/SurgVLP.git /kaggle/working/SurgVLP
+146.6s 69 $ /usr/bin/python3 -m pip install -q --no-deps -e /kaggle/working/SurgVLP
+177.2s 70 surgvlp package import verified
+177.2s 71 $ pip install git+https://github.com/facebookresearch/sam2.git
+327.4s 72 -> sam2 importable after installing git+https://github.com/facebookresearch/sam2.git
+327.7s 73 sam2 package import verified: /usr/local/lib/python3.12/dist-packages/sam2/__init__.py
+328.3s 74 Downloading EndoVis-18 fine-tuned SurgSAM-2 checkpoint (gdrive 1DyrrLKst1ZQwkgKM7BWCCwLxSXAgOcMI)
+332.2s 75 EndoVis-18 SurgSAM-2 checkpoint verified: /kaggle/working/checkpoints/sam2.1_hiera_s_endo18.pth (184.4 MB)
+332.2s 76 Checkpoint downloaded and verified: /kaggle/working/checkpoints/sam2.1_hiera_s_endo18.pth (184.4 MB)
+332.2s 77 $ /usr/bin/python3 -m spacy download en_core_web_sm -q
+342.6s 78 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 71.0 MB/s eta 0:00:00
+342.6s 79 [38;5;2m✔ Download and installation successful[0m
+342.6s 80 You can now load the package via spacy.load('en_core_web_sm')
+342.6s 81 [38;5;3m⚠ Restart to reload dependencies[0m
+342.6s 82 If you are in a Jupyter or Colab notebook, you may need to restart Python in
+342.6s 83 order to load all the package's dependencies. You can do this by selecting the
+342.6s 84 'Restart kernel' or 'Restart runtime' option.
+342.6s 85 
+342.6s 86 
+342.6s 87 ============================================================
+342.6s 88 SurgVLP package installed and importable: True
+342.6s 89 SAM2 package installed and importable : True
+342.6s 90 SurgSAM-2 checkpoint valid            : True
+342.6s 91 -> checkpoint : /kaggle/working/checkpoints/sam2.1_hiera_s_endo18.pth
+342.6s 92 -> config     : configs/sam2.1/sam2.1_hiera_s.yaml
+342.6s 93 ============================================================
+345.1s 94 /usr/local/lib/python3.12/dist-packages/wrapt/importer.py:223: FutureWarning:
+345.1s 95 
+345.1s 96 All support for the `google.generativeai` package has ended. It will no longer be receiving
+345.1s 97 updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+345.1s 98 See README for more details:
+345.1s 99 
+345.1s 100 https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+345.1s 101 
+345.1s 102 self.__wrapped__.exec_module(module)
+345.1s 103 
+345.1s 104 /usr/local/lib/python3.12/dist-packages/wrapt/importer.py:223: FutureWarning:
+345.1s 105 
+345.1s 106 All support for the `google.generativeai` package has ended. It will no longer be receiving
+345.1s 107 updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+345.1s 108 See README for more details:
+345.1s 109 
+345.1s 110 https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+345.1s 111 
+345.1s 112 self.__wrapped__.exec_module(module)
+358.0s 113 Gemini API key configured
+358.0s 114 Gemini 3.5 Flash initialized
+358.0s 115 SurgRAW API utils initialized (Gemini vision + Gemini text)
+376.3s 116 SurgRAW Video-RAG-powered RAG initialized
+376.3s 117 SurgRAW KG initialized: 7 instrument-action rules, 7 phase-instrument rules
+376.3s 118 SurgRAW Agents 1-5 initialized (Video-RAG context adapted)
+376.4s 119 SurgRAW GP Moderator initialized (phase-aware)
+376.4s 120 SurgRAW Orchestrator initialized (Video-RAG context aware)
+405.4s 121 Downloading: "https://download.pytorch.org/models/resnet50-0676ba61.pth" to /root/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth
+405.4s 122 0%|          | 0.00/97.8M [00:00<?, ?B/s]
+405.5s 123 0%|          | 0.00/97.8M [00:00<?, ?B/s] 11%|█         | 11.0M/97.8M [00:00<00:00, 114MB/s]
+405.6s 124 11%|█         | 11.0M/97.8M [00:00<00:00, 114MB/s] 26%|██▌       | 25.4M/97.8M [00:00<00:00, 135MB/s]
+405.7s 125 26%|██▌       | 25.4M/97.8M [00:00<00:00, 135MB/s] 41%|████      | 40.2M/97.8M [00:00<00:00, 145MB/s]
+405.8s 126 41%|████      | 40.2M/97.8M [00:00<00:00, 145MB/s] 57%|█████▋    | 55.2M/97.8M [00:00<00:00, 149MB/s]
+405.9s 127 57%|█████▋    | 55.2M/97.8M [00:00<00:00, 149MB/s] 72%|███████▏  | 70.6M/97.8M [00:00<00:00, 153MB/s]
+406.0s 128 72%|███████▏  | 70.6M/97.8M [00:00<00:00, 153MB/s] 88%|████████▊ | 85.8M/97.8M [00:00<00:00, 155MB/s]
+406.1s 129 88%|████████▊ | 85.8M/97.8M [00:00<00:00, 155MB/s]100%|██████████| 97.8M/97.8M [00:00<00:00, 150MB/s]
+406.1s 130 100%|██████████| 97.8M/97.8M [00:00<00:00, 150MB/s]
+406.1s 131 
+406.1s 132 
+406.4s 133 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+406.4s 134 
+406.4s 135 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+411.0s 136 BertModel LOAD REPORT from: emilyalsentzer/Bio_ClinicalBERT
+411.0s 137 Key                                        | Status     |  |
+411.0s 138 -------------------------------------------+------------+--+-
+411.0s 139 cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+411.0s 140 cls.seq_relationship.weight                | UNEXPECTED |  |
+411.0s 141 cls.seq_relationship.bias                  | UNEXPECTED |  |
+411.0s 142 cls.predictions.bias                       | UNEXPECTED |  |
+411.0s 143 cls.predictions.decoder.weight             | UNEXPECTED |  |
+411.0s 144 cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+411.0s 145 cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+411.0s 146 cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+411.0s 147 
+411.0s 148 Notes:
+411.0s 149 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+411.0s 150 
+411.0s 151 BertModel LOAD REPORT from: emilyalsentzer/Bio_ClinicalBERT
+411.0s 152 Key                                        | Status     |  |
+411.0s 153 -------------------------------------------+------------+--+-
+411.0s 154 cls.predictions.transform.dense.bias       | UNEXPECTED |  |
+411.0s 155 cls.seq_relationship.weight                | UNEXPECTED |  |
+411.0s 156 cls.seq_relationship.bias                  | UNEXPECTED |  |
+411.0s 157 cls.predictions.bias                       | UNEXPECTED |  |
+411.0s 158 cls.predictions.decoder.weight             | UNEXPECTED |  |
+411.0s 159 cls.predictions.transform.dense.weight     | UNEXPECTED |  |
+411.0s 160 cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  |
+411.0s 161 cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  |
+411.0s 162 
+411.0s 163 Notes:
+411.0s 164 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+412.2s 165 SurgVLP load failed (Error(s) in loading state_dict for SurgVLP:
+412.2s 166 Unexpected key(s) in state_dict: "backbone_text.model.embeddings.position_ids". ); falling back to CLIP.
+412.2s 167 Traceback (most recent call last):
+412.2s 168 File "/tmp/ipykernel_16/2802183918.py", line 95, in <cell line: 0>
+412.2s 169 _sv_model, _sv_preprocess = surgvlp.load(_sv_configs.model_config, device=_sv_device)
+412.2s 170 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+412.2s 171 File "/kaggle/working/SurgVLP/surgvlp/surgvlp.py", line 147, in load
+412.2s 172 model.load_state_dict(torch.load(model_path))
+412.2s 173 File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 2635, in load_state_dict
+412.2s 174 raise RuntimeError(
+412.2s 175 RuntimeError: Error(s) in loading state_dict for SurgVLP:
+412.2s 176 Unexpected key(s) in state_dict: "backbone_text.model.embeddings.position_ids".
+412.2s 177 
+412.2s 178 Traceback (most recent call last):
+412.2s 179 File "/tmp/ipykernel_16/2802183918.py", line 95, in <cell line: 0>
+412.2s 180 _sv_model, _sv_preprocess = surgvlp.load(_sv_configs.model_config, device=_sv_device)
+412.2s 181 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+412.2s 182 File "/kaggle/working/SurgVLP/surgvlp/surgvlp.py", line 147, in load
+412.2s 183 model.load_state_dict(torch.load(model_path))
+412.2s 184 File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 2635, in load_state_dict
+412.2s 185 raise RuntimeError(
+412.2s 186 RuntimeError: Error(s) in loading state_dict for SurgVLP:
+412.2s 187 Unexpected key(s) in state_dict: "backbone_text.model.embeddings.position_ids".
+420.1s 188 CLIPModel LOAD REPORT from: openai/clip-vit-large-patch14-336
+420.1s 189 Key                                  | Status     |  |
+420.1s 190 -------------------------------------+------------+--+-
+420.1s 191 text_model.embeddings.position_ids   | UNEXPECTED |  |
+420.1s 192 vision_model.embeddings.position_ids | UNEXPECTED |  |
+420.1s 193 
+420.1s 194 Notes:
+420.1s 195 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+420.1s 196 
+420.1s 197 CLIPModel LOAD REPORT from: openai/clip-vit-large-patch14-336
+420.1s 198 Key                                  | Status     |  |
+420.1s 199 -------------------------------------+------------+--+-
+420.1s 200 text_model.embeddings.position_ids   | UNEXPECTED |  |
+420.1s 201 vision_model.embeddings.position_ids | UNEXPECTED |  |
+420.1s 202 
+420.1s 203 Notes:
+420.1s 204 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+420.3s 205 The image processor of type `CLIPImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`.
+420.3s 206 
+420.3s 207 The image processor of type `CLIPImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`.
+422.4s 208 Using CLIP fallback (SurgVLP unavailable).
+424.0s 209 SurgSAM-2 predictor loaded on cpu
+424.0s 210 config     : configs/sam2.1/sam2.1_hiera_s.yaml
+424.0s 211 checkpoint : /kaggle/working/checkpoints/sam2.1_hiera_s_endo18.pth
+473.5s 212 Whisper loaded
+473.5s 213 Phase model: zero-shot phase recognition via CLIP embeddings (see get_phase_docs in Cell 5).
+473.5s 214 
+473.5s 215 ============================================================
+473.5s 216 Model load summary:
+473.5s 217 Embedding model (CLIP/SurgVLP) : True
+473.5s 218 SurgSAM-2 (instrument DET)      : True
+473.5s 219 Whisper (ASR)                   : True
+473.5s 220 Phase model (zero-shot)         : True
+473.5s 221 ============================================================
+480.2s 222 BertModel LOAD REPORT from: facebook/contriever
+480.2s 223 Key                     | Status     |  |
+480.2s 224 ------------------------+------------+--+-
+480.2s 225 embeddings.position_ids | UNEXPECTED |  |
+480.2s 226 
+480.2s 227 Notes:
+480.2s 228 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+480.2s 229 
+480.2s 230 BertModel LOAD REPORT from: facebook/contriever
+480.2s 231 Key                     | Status     |  |
+480.2s 232 ------------------------+------------+--+-
+480.2s 233 embeddings.position_ids | UNEXPECTED |  |
+480.2s 234 
+480.2s 235 Notes:
+480.2s 236 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+480.2s 237 Contriever loaded on cpu
+483.5s 238 Traceback (most recent call last):
+483.5s 239 File "<string>", line 1, in <module>
+483.5s 240 File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+483.5s 241 raise_for_execution_errors(nb, output_path)
+483.5s 242 File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+483.5s 243 raise error
+483.5s 244 papermill.exceptions.PapermillExecutionError:
+483.5s 245 ---------------------------------------------------------------------------
+483.5s 246 Exception encountered at "In [16]":
+483.5s 247 ---------------------------------------------------------------------------
+483.5s 248 FileNotFoundError                         Traceback (most recent call last)
+483.5s 249 /tmp/ipykernel_16/4123195804.py in <cell line: 0>()
+483.5s 250 41 if not os.path.exists(video_path):
+483.5s 251 42     _avail = os.listdir('/kaggle/input') if os.path.exists('/kaggle/input') else '(no /kaggle/input directory found)'
+483.5s 252 ---> 43     raise FileNotFoundError(
+483.5s 253 44         f"video_path does not exist: {video_path}\n"
+483.5s 254 45         f"  -> Add your surgical video as a Kaggle Dataset / Input (right panel: "
+483.5s 255 
+483.5s 256 FileNotFoundError: video_path does not exist: /kaggle/input/myringotomy/Reference2.mp4
+483.5s 257 -> Add your surgical video as a Kaggle Dataset / Input (right panel: Add Input), then set video_path to its real path (usually /kaggle/input/<dataset-slug>/<file>.mp4).
+483.5s 258 -> No video file was auto-discovered under /kaggle/input, /kaggle/working, or '.'.
+483.5s 259 -> Available top-level entries under /kaggle/input: []
+483.5s 260 
+486.5s 261 /usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+486.5s 262 cells[i][c] = re.sub('\\\\\|', '|', cell)
+486.7s 263 /usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+486.7s 264 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+487.4s 265 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+488.0s 266 [NbConvertApp] Writing 545459 bytes to __notebook__.ipynb
+491.2s 267 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+492.7s 268 [NbConvertApp] Writing 975173 bytes to __results__.html

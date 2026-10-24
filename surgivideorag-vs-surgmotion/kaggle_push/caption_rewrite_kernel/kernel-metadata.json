@@ -1,0 +1,13 @@
+{
+ "id": "georgtawadrous/caption-rewrite-api",
+ "title": "Caption rewrite via API",
+ "code_file": "caption_rewrite_api.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "true",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

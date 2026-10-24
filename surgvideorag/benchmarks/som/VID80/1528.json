@@ -1,0 +1,1 @@
+[{"id": 1, "concept": "fat", "canon": "omentum", "score": 0.707, "bbox": [680.8, 196.3, 1228.4, 843.3], "centroid": [0.4972, 0.4813], "area_frac": 0.1709, "avg_rgb": [57, 58, 58]}, {"id": 2, "concept": "liver", "canon": "liver", "score": 0.672, "bbox": [849.3, 352.6, 1075.8, 569.7], "centroid": [0.5013, 0.427], "area_frac": 0.0237, "avg_rgb": [67, 61, 61]}]

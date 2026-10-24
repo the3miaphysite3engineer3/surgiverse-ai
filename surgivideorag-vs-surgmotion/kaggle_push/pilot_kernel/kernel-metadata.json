@@ -1,0 +1,15 @@
+{
+ "id": "georgtawadrous/surgvideorag-vs-surgmotion-pilot",
+ "title": "SurgVideoRAG vs SurgMotion pilot",
+ "code_file": "surgrag_kaggle_pilot.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_internet": "false",
+ "dataset_sources": [
+  "georgtawadrous/ssg-qa"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

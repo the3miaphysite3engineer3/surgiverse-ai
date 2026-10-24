@@ -1,0 +1,651 @@
+"""SSG-QA visual eval v3 - Set-of-Mark pipeline (surgical SAM 3.1 + ensemble).
+
+v2 upgrades kept: closed vocab, structured perception, 6-vote ensemble
+(luna x3 + 235b x3), bank k-NN votes, programmatic counting, action verbs.
+v3 changes:
+  - SoM image (numbered masks from Surgical SAM 3.1) replaces plain grid
+  - detector's labeled object list injected into every prompt (verify visually)
+  - detector VOTE for tool questions (instrument box AP 0.84)
+  - deterministic REGION vote for spatial questions (mask centroid -> cell)
+  - programmatic count = number of instrument masks
+
+  set SOVEREIGNEG_API_KEY=... SUPABASE_SECRET_KEY=...
+  python eval_visual_ssgqa_v3.py --n 50 --seed 7
+"""
+import argparse
+import base64
+import glob
+import io
+import json
+import os
+import re
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+AI_ROOT = Path(__file__).resolve().parents[2]
+SSGQA_ROOT = AI_ROOT / "surgvideorag" / "ssg-qa" / "ssg-qa"
+ZIP_URL = "https://s3.unistra.fr/camma_public/datasets/cholect45/CholecT45.zip"
+SUPABASE_URL = "https://aqjwzhvguijyhjvkagzw.supabase.co"
+CORPUS = "cholect45-ssgqa"
+FPS = 25.0
+IMAGE_MAIN_DIM = 1024
+SOM_DIR = Path(__file__).resolve().parent / "som"
+
+EVAL_VIDS = ["VID79", "VID80"]
+VOTE_MODELS = ["gpt-6-luna"] * 3 + ["qwen3-vl-235b-a22b-instruct"] * 3
+
+TOOL_VOCAB = ["grasper", "hook", "clipper", "irrigator", "specimenbag",
+              "scissors", "bipolar"]
+ANATOMY_VOCAB = ["liver", "gallbladder", "cystic_plate", "cystic_duct",
+                 "abdominal_wall_cavity", "omentum", "gut", "pancreas"]
+COLOR_VOCAB = ["white", "dark red", "black", "red", "silver", "green",
+               "brown", "purple", "yellow"]
+CLASS_VOCAB = ["anatomy", "instrument", "object"]
+SPATIAL_VOCAB = ["front", "back", "left", "right", "top", "bottom"]
+VERB_VOCAB = ["grasp", "retract", "clip", "cut", "dissect", "coagulate",
+              "irrigate", "aspirate", "manipulate", "pull", "burn", "sample",
+              "pack", "hook", "clear", "suck", "dry"]
+
+_STOP = set("the and for with from that this are was were has have had will "
+            "would can could what which when where does number".split())
+
+
+def _toks(s):
+    return set(re.findall(r"[a-z]{3,}", (s or "").lower())) - _STOP
+
+
+def rerank(question, cands):
+    qt = _toks(question)
+    out = []
+    for h in cands:
+        txt = (h.get("caption_detailed") or h.get("caption") or "") + " " + " ".join(
+            (k.get("qa") or "") for k in (h.get("ssgqa_keyframes") or [])[:5])
+        out.append((len(qt & _toks(txt)), h.get("score", 0), h))
+    out.sort(key=lambda x: (-x[0], -x[1]))
+    return [h for _, _, h in out]
+
+
+def qtype(q):
+    ql = q.lower()
+    if re.search(r"\bhow many\b|\bwhat number of\b|\bnumber of\b", ql):
+        return "count"
+    if re.search(r"colou?r", ql):
+        return "color"
+    if re.match(r"^(is|are|was|were|does|do|can|could|has|have)\b", ql) or "is there" in ql:
+        return "bool"
+    if re.match(r"^where\b", ql) or "which side" in ql or "what position" in ql:
+        return "spatial"
+    if re.search(r"what type|what kind|which category", ql):
+        return "class"
+    if re.search(r"what is the \w+ doing|what action|being performed|"
+                 r"what is being done|doing\?\s*$", ql):
+        return "action"
+    if re.search(r"anatom|which target|which structure|what organ|retracted|"
+                 r"being dissected|being grasped|operating on", ql):
+        return "anatomy"
+    if re.search(r"tool|instrument|grasper|hook|clipper|scissors", ql):
+        return "tool"
+    return "other"
+
+
+TOOL_CANON = {"clip applier": "clipper", "clip": "clipper",
+              "specimen bag": "specimenbag", "bags": "specimenbag",
+              "bipolar dissector": "bipolar", "bipolar forceps": "bipolar"}
+ANAT_CANON = {"abdominal wall cavity": "abdominal_wall_cavity",
+              "cystic plate": "cystic_plate", "cystic duct": "cystic_duct"}
+
+
+def canon_list(s, table, vocab):
+    out = set()
+    t = (s or "").lower()
+    for k, v in table.items():
+        t = t.replace(k, v)
+    for tok in re.split(r"[,;/]\s*", t):
+        tok = tok.strip()
+        if tok in vocab:
+            out.add(tok)
+    return out
+
+
+def bank_votes(neigh):
+    tools, anatomy, grasped, verbs = Counter(), Counter(), Counter(), Counter()
+    n_kf = 0
+    for h in neigh:
+        for kf in (h.get("ssgqa_keyframes") or [])[:6]:
+            qa = kf.get("qa") or ""
+            n_kf += 1
+            m = re.search(r"Which tools are present\?\s*([^;]+)", qa)
+            if m:
+                for t in canon_list(m.group(1), TOOL_CANON, TOOL_VOCAB):
+                    tools[t] += 1
+            m = re.search(r"Which anatomical structures are present\?\s*([^;]+)", qa)
+            if m:
+                for a in canon_list(m.group(1), ANAT_CANON, ANATOMY_VOCAB):
+                    anatomy[a] += 1
+            m = re.search(r"Which target is being grasped in the scene\?\s*([^;]+)", qa)
+            if m:
+                for a in canon_list(m.group(1), ANAT_CANON, ANATOMY_VOCAB):
+                    grasped[a] += 1
+            for m in re.finditer(r"(?:What is the \w+ doing\?|What is the action "
+                                 r"being performed on [^?]+\?)\s*([a-zA-Z]+)", qa):
+                vb = m.group(1).lower()
+                vb = {"clipping": "clip", "grasping": "grasp", "cutting": "cut",
+                      "retracting": "retract", "dissecting": "dissect",
+                      "coagulating": "coagulate", "irrigating": "irrigate"}.get(vb, vb)
+                if vb in VERB_VOCAB:
+                    verbs[vb] += 1
+    return {"tools": tools, "anatomy": anatomy, "grasped": grasped,
+            "verbs": verbs, "n_kf": n_kf}
+
+
+def majority_set(cnt, frac=0.5):
+    if not cnt or not cnt.total():
+        return []
+    lim = max(1, int(round(cnt.total() * frac)))
+    return sorted([t for t, c in cnt.items() if c >= lim])
+
+
+def cell_of(cx, cy):
+    col = "left" if cx < 1 / 3 else ("mid" if cx < 2 / 3 else "right")
+    row = "top" if cy < 0.5 else "bottom"
+    return f"{row}-{col}"
+
+
+def load_som(vid, fr):
+    jp = SOM_DIR / vid / f"{fr}.jpg"
+    jn = SOM_DIR / vid / f"{fr}.json"
+    if not jp.exists() or not jn.exists():
+        return None, []
+    url = "data:image/jpeg;base64," + base64.b64encode(jp.read_bytes()).decode()
+    meta = json.load(open(jn))
+    for m in meta:
+        m["cell"] = cell_of(*m["centroid"])
+    return url, meta
+
+
+def center_zoom(raw):
+    from PIL import Image
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    w, h = im.size
+    im = im.crop((w // 4, h // 4, 3 * w // 4, 3 * h // 4)).resize((768, 768), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=82)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def encode_frame(raw, max_dim=768):
+    from PIL import Image
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    im.thumbnail((max_dim, max_dim), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=85 if max_dim > 800 else 80)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def grid_overlay(raw):
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    im.thumbnail((IMAGE_MAIN_DIM, IMAGE_MAIN_DIM), Image.LANCZOS)
+    w, h = im.size
+    d = ImageDraw.Draw(im)
+    try:
+        font = ImageFont.truetype("arial.ttf", max(22, h // 18))
+    except Exception:
+        font = ImageFont.load_default()
+    for ix in (1, 2):
+        d.line([(w * ix // 3, 0), (w * ix // 3, h)], fill=(255, 255, 0), width=3)
+    d.line([(0, h // 2), (w, h // 2)], fill=(255, 255, 0), width=3)
+    for r in range(2):
+        for c in range(3):
+            x, y = c * w // 3 + 8, r * h // 2 + 6
+            d.text((x + 2, y + 2), "ABCDEF"[r * 3 + c], fill=(0, 0, 0), font=font)
+            d.text((x, y), "ABCDEF"[r * 3 + c], fill=(255, 255, 0), font=font)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=85)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9 ]", " ", (s or "").lower()).split()
+
+
+BOOL = {"yes": "true", "y": "true", "true": "true", "no": "false", "n": "false",
+        "false": "false", "none": "false", "0": "false"}
+NUM = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+       "five": "5", "six": "6", "0": "0", "1": "1", "2": "2", "3": "3",
+       "4": "4", "5": "5", "6": "6"}
+
+
+def canon_toks(toks):
+    return [BOOL.get(t, NUM.get(t, t)) for t in toks]
+
+
+def exact_ok(reference, answer):
+    rt, at = canon_toks(norm(reference)), canon_toks(norm(answer))
+    if not rt or not at:
+        return False
+    if len(rt) == 1 and rt[0] in ("true", "false", "0", "1", "2", "3", "4", "5", "6"):
+        return rt[0] in at
+    joined = " ".join(at)
+    return all(t in joined for t in rt)
+
+
+def load_qas(vid):
+    out = []
+    for fp in glob.glob(os.path.join(str(SSGQA_ROOT), vid, "*.txt")):
+        try:
+            fr = int(os.path.splitext(os.path.basename(fp))[0])
+        except ValueError:
+            continue
+        try:
+            lines = open(fp, encoding="utf-8", errors="replace").read().splitlines()
+        except OSError:
+            continue
+        for ln in lines:
+            p = [x.strip() for x in ln.split("|")]
+            if len(p) >= 2 and len(p[0]) > 8 and p[1] and p[1].upper() != "NA" and len(p[1]) <= 120:
+                out.append({"vid": vid, "frame": fr, "q": p[0], "a": p[1]})
+    return out
+
+
+def allowed_final(qt):
+    return {
+        "bool": "exactly one of: True | False",
+        "count": "a single integer digit, e.g. 2",
+        "color": f"exactly one color phrase from: {', '.join(COLOR_VOCAB)}",
+        "tool": "comma-separated list using ONLY these tool names: "
+                f"{', '.join(TOOL_VOCAB)}",
+        "anatomy": "comma-separated list using ONLY these anatomy names: "
+                   f"{', '.join(ANATOMY_VOCAB)}",
+        "class": f"exactly one of: {', '.join(CLASS_VOCAB)}",
+        "action": f"a single verb from: {', '.join(VERB_VOCAB)}",
+        "spatial": f"exactly one of: {', '.join(SPATIAL_VOCAB)}",
+    }.get(qt, "a short factual phrase (2-5 words)")
+
+
+def norm_vote(v, qt):
+    v = (v or "").lower().strip().rstrip(".")
+    if qt == "bool":
+        if re.search(r"\bno\b|\bnot\b|false", v):
+            return "false"
+        if "true" in v or "yes" in v or "there are" in v:
+            return "true"
+        return "?"
+    if qt == "count":
+        m = re.search(r"\d+", v)
+        if m:
+            return m.group(0)
+        for w, d in NUM.items():
+            if re.search(rf"\b{w}\b", v):
+                return d
+        return "?"
+    if qt == "color":
+        if "dark red" in v:
+            return "dark red"
+        for c in COLOR_VOCAB:
+            if c in v:
+                return c
+        if "reddish" in v or "pink" in v:
+            return "red"
+        if "gray" in v or "grey" in v or "metallic" in v:
+            return "silver"
+        return "?"
+    if qt == "tool":
+        return ",".join(sorted(canon_list(v, TOOL_CANON, TOOL_VOCAB))) or "?"
+    if qt == "anatomy":
+        return ",".join(sorted(canon_list(v, ANAT_CANON, ANATOMY_VOCAB))) or "?"
+    if qt == "class":
+        for c in CLASS_VOCAB:
+            if c in v:
+                return c
+        return "?"
+    if qt == "action":
+        for vb in VERB_VOCAB:
+            if re.search(rf"\b{vb}", v):
+                return vb
+        if "clipping" in v or "apply" in v:
+            return "clip"
+        if "grasping" in v:
+            return "grasp"
+        return "?"
+    if qt == "spatial":
+        for c in SPATIAL_VOCAB:
+            if c in v:
+                return c
+        return "?"
+    return v[:60]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=50)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--k-rerank", type=int, default=20)
+    ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "visual_ssgqa_v3.jsonl"))
+    ap.add_argument("--frame-dir", default=str(Path(__file__).resolve().parent / "frames"))
+    args = ap.parse_args()
+
+    import numpy as np
+    from PIL import Image
+    import torch
+    sys.path.insert(0, str(AI_ROOT / "surgivideorag-vs-surgmotion" / "webgpu" / "SurgMotion_repo"))
+    from evals.foundation_phase_probing.modelcustom.vit_encoder_multiclip import init_module
+    from openai import OpenAI
+    from supabase import create_client
+
+    pool = []
+    for vid in EVAL_VIDS:
+        pool += load_qas(vid)
+    import random
+    sample = random.Random(args.seed).sample(pool, min(args.n, len(pool)))
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    model = init_module(resolution=256, frames_per_clip=64,
+        checkpoint=str(AI_ROOT / "surgivideorag-vs-surgmotion" / "webgpu" / "ckpt" / "SurgMotion-vitl.pt"),
+        model_kwargs={"encoder": {"checkpoint_key": "encoder", "img_temporal_dim_size": None,
+            "model_name": "vit_large", "patch_size": 16, "tubelet_size": 2,
+            "uniform_power": True, "use_rope": True}},
+        wrapper_kwargs={"max_frames": 128, "use_pos_embed": False})
+    model = model.to(device).eval()
+    MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1, 1)
+    STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1, 1)
+
+    sb = create_client(SUPABASE_URL, os.environ["SUPABASE_SECRET_KEY"])
+    client = OpenAI(api_key=os.environ["SOVEREIGNEG_API_KEY"],
+                    base_url="https://backend.sovereigneg.com/v1")
+
+    bank_vecs = []
+    start, page = 0, 1000
+    while True:
+        rows = (sb.table("embeddings")
+                .select("id,clip_id,corpus,video_id,start_s,end_s,caption,caption_detailed,"
+                        "ssgqa_keyframes,embedding")
+                .eq("corpus", CORPUS).order("id")
+                .range(start, start + page - 1).execute().data or [])
+        if not rows:
+            break
+        for r in rows:
+            try:
+                v = np.array([float(x) for x in r["embedding"].strip("[]").split(",")],
+                             dtype=np.float64)
+                v = v / (np.linalg.norm(v) + 1e-9)
+            except Exception:
+                continue
+            bank_vecs.append((r, v))
+        start += len(rows)
+        if len(rows) < page:
+            break
+
+    def local_neighbors(qv, k=5):
+        qv = qv / (np.linalg.norm(qv) + 1e-9)
+        scored = [(float(np.dot(qv, v)), r) for r, v in bank_vecs]
+        scored.sort(key=lambda x: -x[0])
+        return [{"score": s, **r} for s, r in scored[:k]]
+
+    def llm(messages, max_tokens=200, temperature=0.2, model="gpt-6-luna"):
+        last, thinking = "", ""
+        for attempt in range(4):
+            try:
+                if model.startswith("gpt-6"):
+                    kw = {"max_completion_tokens": max(2000, max_tokens * 6)}
+                elif model.startswith("claude-"):
+                    kw = {"max_tokens": max_tokens if attempt == 0 else 300}
+                else:
+                    kw = {"temperature": temperature if attempt == 0 else 0.4,
+                          "max_tokens": max_tokens if attempt == 0 else 300}
+                r = client.chat.completions.create(model=model, messages=messages, **kw)
+                msg = r.choices[0].message
+                last = (msg.content or "").strip()
+                thinking = (getattr(msg, "reasoning_content", None)
+                            or getattr(msg, "reasoning", None)
+                            or (getattr(msg, "model_extra", None) or {}).get("reasoning")
+                            or (getattr(msg, "model_extra", None) or {}).get("thinking")
+                            or "")
+                if isinstance(thinking, (dict, list)):
+                    thinking = json.dumps(thinking, ensure_ascii=False)
+                thinking = str(thinking).strip()
+                if last:
+                    return last, thinking
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        return last, thinking
+
+    out = open(args.out, "a", encoding="utf-8")
+    done_ids = set()
+    try:
+        with open(args.out, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    o = json.loads(line)
+                    done_ids.add((o.get("vid"), o.get("frame"), o.get("q")))
+                except ValueError:
+                    pass
+    except FileNotFoundError:
+        pass
+    sample = [r for r in sample if (r["vid"], r["frame"], r["q"]) not in done_ids]
+    print(f"resuming: {len(done_ids)} done, {len(sample)} left")
+    frame_dir = Path(args.frame_dir)
+
+    def cached_frame(zv, f):
+        p = frame_dir / zv / f"{f}.png"
+        return p.read_bytes() if p.exists() else None
+
+    stat = [0, 0]
+    from remotezip import RemoteZip
+    with RemoteZip(ZIP_URL) as rz:
+        table = {}
+        for inf in rz.infolist():
+            m = re.search(r"(VID\d+)/0*(\d+)\.png$", inf.filename)
+            if m:
+                table[(m.group(1), int(m.group(2)))] = inf.filename
+        for i, item in enumerate(sample):
+            try:
+                zv = re.match(r"(VID\d+)", item["vid"]).group(1)
+                fr = item["frame"]
+                s0 = max(0, fr - 32)
+                imgs, q_png = [], cached_frame(zv, fr)
+                for f in range(s0, s0 + 64):
+                    if f == fr and q_png is not None:
+                        c_raw = q_png
+                    else:
+                        c_raw = cached_frame(zv, f)
+                        if c_raw is None:
+                            name = table.get((zv, f))
+                            if name is None:
+                                continue
+                            try:
+                                c_raw = rz.read(name)
+                            except Exception:
+                                continue
+                            (frame_dir / zv).mkdir(parents=True, exist_ok=True)
+                            (frame_dir / zv / f"{f}.png").write_bytes(c_raw)
+                    try:
+                        im = Image.open(io.BytesIO(c_raw)).convert("RGB").resize((256, 256))
+                    except Exception:
+                        continue
+                    imgs.append(np.array(im))
+                    if f == fr:
+                        q_png = c_raw
+                if q_png is not None and cached_frame(zv, fr) is None:
+                    (frame_dir / zv).mkdir(parents=True, exist_ok=True)
+                    (frame_dir / zv / f"{f}.png").write_bytes(q_png)
+                if len(imgs) < 48 or q_png is None:
+                    print(f"[{i+1}/{len(sample)}] SKIP {item['vid']}:{fr}")
+                    continue
+                while len(imgs) < 64:
+                    imgs.append(imgs[-1])
+                x = torch.from_numpy(np.stack(imgs)).permute(3, 0, 1, 2).unsqueeze(0).float() / 255.0
+                x = ((x - MEAN) / STD).to(device)
+                with torch.no_grad():
+                    with torch.autocast(device_type="cuda" if device == "cuda" else "cpu",
+                                        dtype=torch.bfloat16):
+                        o = model([[x]])[0].float().cpu().numpy()
+                v = o.mean(axis=1)[0]
+                v = v / (np.linalg.norm(v) + 1e-9)
+                neigh = local_neighbors(v, args.k_rerank)
+                neigh = rerank(item["q"], neigh)[:args.k]
+
+                bv = bank_votes(neigh)
+                qt = qtype(item["q"])
+                som_url, som_meta = load_som(zv, fr)
+                if som_url is None:
+                    som_url = grid_overlay(q_png)
+                zoom_url = center_zoom(q_png)
+                det_line = ("DETECTED OBJECTS (surgical detector masks, numbered on "
+                            "IMAGE 1 - verify visually, detector can miss/mislabel):\n"
+                            + "\n".join(f"  #{m['id']} {m['canon']} "
+                                        f"({m['cell']}, conf {m['score']})"
+                                        for m in som_meta) + "\n") if som_meta else ""
+                cite = "citing object numbers (#1, #2)"
+                if qt == "color":
+                    # colored mask fills distort perceived colors: use the clean frame
+                    som_url = encode_frame(q_png, IMAGE_MAIN_DIM)
+                    det_line = ("DETECTED OBJECTS (text list, not drawn on the image):\n"
+                                + "\n".join(f"  {m['canon']} ({m['cell']}, "
+                                            f"conf {m['score']})"
+                                            for m in som_meta) + "\n") if som_meta else ""
+                    cite = "citing object names and positions"
+
+                bank_pred = ""
+                if qt == "tool":
+                    bank_pred = ",".join(majority_set(bv["tools"]))
+                elif qt == "action":
+                    bank_pred = ",".join(majority_set(bv["verbs"]))
+                elif qt == "anatomy":
+                    key = "grasped" if "grasped" in item["q"].lower() else "anatomy"
+                    bank_pred = ",".join(majority_set(bv[key]))
+
+                vis, _ = llm([{"role": "user", "content": [
+                    {"type": "text", "text": (
+                        "Look at this laparoscopic frame with NUMBERED detection masks "
+                        "from a surgical detector. " + det_line +
+                        "Verify each detection and report ONLY what is actually visible "
+                        "as compact JSON on one line:\n"
+                        '{"tools": [...], "anatomy": [...], "objects": '
+                        '[{"id": 1, "type": "...", "color": "...", "cell": "top-mid"}]}\n'
+                        "Use the object numbers from the image. Do NOT infer procedure, "
+                        "diagnosis, or hidden anatomy. No prose. JSON only.")},
+                    {"type": "image_url", "image_url": {"url": som_url}},
+                    {"type": "image_url", "image_url": {"url": zoom_url}}]}],
+                    max_tokens=300, model="gpt-6-luna")
+                perception = vis.strip().splitlines()[0][:600] if vis.strip() else ""
+
+                caps = "\n".join(
+                    f"- {(h.get('caption_detailed') or h.get('caption') or '')[:200]}"
+                    for h in neigh[:3])
+                bank_line = ""
+                if qt == "tool" and bank_pred:
+                    bank_line = f"Nearest train frames contain tools: {bank_pred}.\n"
+                elif qt == "anatomy" and bank_pred:
+                    bank_line = f"Nearest train frames show anatomy/targets: {bank_pred}.\n"
+                elif qt == "action" and bank_pred:
+                    bank_line = f"Nearest train frames show actions: {bank_pred}.\n"
+
+                votes_raw, votes_norm = [], []
+                for vi, vm in enumerate(VOTE_MODELS):
+                    vprompt = (
+                        f"Question: {item['q']}\n"
+                        f"Question type: {qt}. Your FINAL line must be {allowed_final(qt)}.\n"
+                        f"{det_line}{bank_line}"
+                        f"Perception check (grid cells): {perception}\n"
+                        f"Retrieved captions of visually similar train moments:\n{caps}\n"
+                        "Reason 1-2 short sentences " + cite + ", then "
+                        "on its own line: FINAL: <answer>")
+                    content = [
+                        {"type": "text", "text": (
+                            "IMAGE 1 = question frame with NUMBERED object masks. "
+                            "IMAGE 2 = center zoom of the same frame. "
+                            "Answer ONLY about these images.\n" + vprompt)},
+                        {"type": "image_url", "image_url": {"url": som_url}},
+                        {"type": "image_url", "image_url": {"url": zoom_url}},
+                    ]
+                    temp = 0.7 if "qwen" in vm else 0.2
+                    a, r = llm([{"role": "user", "content": content}],
+                               max_tokens=200, temperature=temp, model=vm)
+                    m2 = re.search(r"FINAL\s*[=:]\s*(.+)", a, re.IGNORECASE)
+                    fin = m2.group(1).strip().splitlines()[0][:120] if m2 else ""
+                    nv = norm_vote(fin, qt)
+                    votes_raw.append({"model": vm, "final": fin, "norm": nv})
+                    if nv != "?":
+                        votes_norm.append((nv, vm))
+
+                # detector vote (tools): concepts among instrument vocab
+                det_vote = None
+                if qt == "tool" and som_meta:
+                    dts = sorted({m["canon"] for m in som_meta
+                                  if m["canon"] in TOOL_VOCAB})
+                    if dts:
+                        det_vote = ",".join(dts)
+                        votes_norm.append((det_vote, "detector"))
+                # region vote (spatial): centroid cell of referenced concept
+                if qt == "spatial" and som_meta:
+                    ql = item["q"].lower()
+                    cand = [m for m in som_meta if m["canon"] in ql]
+                    if cand:
+                        row, col = cand[0]["cell"].split("-")
+                        rv = row if row in SPATIAL_VOCAB else (col if col in SPATIAL_VOCAB else None)
+                        if rv:
+                            votes_norm.append((rv, "region"))
+                # programmatic count: number of instrument masks / enumerated objects
+                enum_count = None
+                if qt == "count":
+                    ql = item["q"].lower()
+                    if ("instrument" in ql or "tool" in ql or "object" in ql
+                            or "thing" in ql) and som_meta:
+                        n_inst = sum(1 for m in som_meta if m["canon"] in TOOL_VOCAB)
+                        enum_count = str(n_inst)
+                    else:
+                        m3 = re.search(r'"objects"\s*:\s*\[(.*?)\]', perception, re.S)
+                        if m3:
+                            enum_count = str(m3.group(1).count('"id"'))
+                    if enum_count:
+                        votes_norm.append((enum_count, "enumeration"))
+                if bank_pred and qt in ("tool", "anatomy", "action"):
+                    votes_norm.append((norm_vote(bank_pred, qt), "bank"))
+
+                prio = {"gpt-6-luna": 3, "detector": 3, "qwen3-vl-235b-a22b-instruct": 2,
+                        "region": 2, "enumeration": 1, "bank": 0}
+                cnt = Counter(n for n, _ in votes_norm)
+                top = cnt.most_common()
+                if not top:
+                    final = ""
+                else:
+                    best_n = top[0][1]
+                    cands = [n for n, c in top if c == best_n]
+                    final = max(cands, key=lambda n: max(
+                        (prio.get(src, 0) for nn, src in votes_norm if nn == n),
+                        default=-1))
+                ok = exact_ok(item["a"], final) if final else False
+            except Exception as e:
+                print(f"[{i+1}/{len(sample)}] FAIL {item['vid']}:{item['frame']} {str(e)[:120]}")
+                time.sleep(2)
+                continue
+            stat[1] += 1
+            stat[0] += 1 if ok else 0
+            out.write(json.dumps({
+                "vid": item["vid"], "frame": item["frame"], "q": item["q"],
+                "qtype": qt, "ref": item["a"], "final": final, "correct": bool(ok),
+                "arm": "v3", "perception": perception, "bank_pred": bank_pred,
+                "detector_pred": det_vote,
+                "som_objects": [{"id": m["id"], "canon": m["canon"], "cell": m["cell"],
+                                 "score": m["score"]} for m in som_meta],
+                "votes": votes_raw, "answer_model": "ensemble(luna x3 + 235b x3 + SAM)",
+                "evidence": [(h.get("id"), round(h.get("score", 0), 4)) for h in neigh],
+            }) + "\n")
+            out.flush()
+            acc = stat[0] / max(stat[1], 1)
+            print(f"[{i+1}/{len(sample)}] {qt:8s} {item['vid']}:{item['frame']} ok={ok} "
+                  f"ref={item['a'][:30]!r} final={final[:40]!r} "
+                  f"votes={[v['norm'][:14] for v in votes_raw]} ({acc:.2f})")
+            time.sleep(0.2)
+    out.close()
+    print(f"STRICT-EXACT v3: {stat[0]}/{stat[1]} = {stat[0]/max(stat[1],1):.3f}")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,16 @@
+{
+ "id": "georgtawadrous/firestore-full-embed",
+ "title": "Firestore full embed",
+ "code_file": "firestore_full_embed.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "true",
+ "dataset_sources": [
+  "georgtawadrous/firebase-sa-surgivideorag",
+  "mohaddesehkz/cholec80"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

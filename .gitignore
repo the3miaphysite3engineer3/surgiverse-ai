@@ -1,0 +1,51 @@
+# ===== secrets - never commit =====
+config/secrets/
+*adminsdk*.json
+serviceAccount*.json
+kaggle.json
+.kaggle/
+.env
+.env.*
+!.env.example
+cookies.txt
+*credentials*.json
+
+# ===== agent runtime state =====
+.openclaw/
+.openclaw-attachments/
+.opencode/
+.agents/
+.claude/
+.openclaw.json*
+
+# ===== large data / derived (re-downloadable or regenerable) =====
+# SSG-QA dataset (third-party, ~104 MB per copy)
+ssg-qa/
+surgvideorag/ssg-qa/
+# cached benchmark frame windows (~6 GB)
+surgvideorag/benchmarks/frames/
+# SurgMotion checkpoint + third-party repo (~4.8 GB)
+webgpu/
+surgivideorag-vs-surgmotion/webgpu/
+# dataset archive + big binaries
+archive/
+*.zip
+*.mp4
+
+# ===== webapp build/deps =====
+node_modules/
+.firebase/
+dist/
+.next/
+firebase-debug.log
+*-debug.log
+*.log
+
+# ===== python =====
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ===== OS =====
+Thumbs.db
+.DS_Store

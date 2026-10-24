@@ -1,0 +1,7 @@
+# SurgVideoRAG vs SurgMotion — CPU pilot (Strategy 1/2/3 ablation)
+# Runs on CPU with sklearn + torch. No GPU, no API keys, no gated datasets needed.
+# Uses local SSG-QA text annotations as question<->clip pairs.
+numpy
+pandas
+scikit-learn
+torch --index-url https://download.pytorch.org/whl/cpu
