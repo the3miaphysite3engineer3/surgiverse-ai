@@ -27,7 +27,7 @@ fine-tuning. Full analysis:
 | `surgvideorag/models/` | ONNX probe heads (phase / surgery classification experiments) |
 | `surgvideorag/docs/` | Source papers (PDFs) and architecture deck |
 | [`surgivideorag-vs-surgmotion/`](surgivideorag-vs-surgmotion/README.md) | **The product project.** SurgVideoRAG vs SurgMotion comparison, pilot runs, and the deployed Firebase webapp |
-| `surgivideorag-vs-surgmotion/surgVideoRAG-firebase/` | Firebase webapp (video upload, WebGPU inference, validation UI) - live on Vercel + Firebase |
+| `surgivideorag-vs-surgmotion/surgVideoRAG-firebase/` | Firebase webapp (video upload, WebGPU inference, validation UI) - live on Vercel + Firebase. **Separate private repo:** `the3miaphysite3engineer3/surgvideorag-web` (has its own git history and Vercel wiring), referenced here but not vendored |
 | `surgivideorag-vs-surgmotion/webgpu/` | SurgMotion checkpoint + third-party SurgMotion repo (not in git) |
 | `surgimotion/` | Dataset-builder scripts for the SurgMotion finetune |
 | `scratch/` | Archived one-off experiment scripts and intermediate data (kept for provenance) |

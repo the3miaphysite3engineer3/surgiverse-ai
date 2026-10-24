@@ -40,6 +40,9 @@ dist/
 firebase-debug.log
 *-debug.log
 *.log
+# the webapp is its own git repo (the3miaphysite3engineer3/surgvideorag-web,
+# wired to Vercel) - the parent repo references it, does not vendor it
+surgivideorag-vs-surgmotion/surgVideoRAG-firebase/
 
 # ===== python =====
 __pycache__/
