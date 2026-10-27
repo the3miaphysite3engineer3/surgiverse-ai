@@ -358,6 +358,11 @@ def main():
     ap.add_argument("--k-rerank", type=int, default=20)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "visual_ssgqa_v4.jsonl"))
     ap.add_argument("--frame-dir", default=str(Path(__file__).resolve().parent / "frames"))
+    ap.add_argument("--voter-url", default=os.environ.get("VOTER_URL", ""),
+                    help="OpenAI-compatible local surgical voter, e.g. "
+                         "http://127.0.0.1:8089/v1 (llama-server with "
+                         "Qwen2.5-VL-7B-Surg-CholecT50 GGUF); empty = off")
+    ap.add_argument("--voter-model", default="surg-cholect50")
     args = ap.parse_args()
 
     import numpy as np
@@ -388,6 +393,26 @@ def main():
     sb = create_client(SUPABASE_URL, os.environ["SUPABASE_SECRET_KEY"])
     client = OpenAI(api_key=os.environ["SOVEREIGNEG_API_KEY"],
                     base_url="https://backend.sovereigneg.com/v1")
+    voter = (OpenAI(base_url=args.voter_url, api_key="local")
+             if args.voter_url else None)
+    if voter is not None:
+        print(f"surgical voter: {args.voter_url} ({args.voter_model})")
+
+    def llm_voter(messages, max_tokens=180):
+        last = ""
+        for attempt in range(3):
+            try:
+                r = voter.chat.completions.create(
+                    model=args.voter_model, messages=messages,
+                    max_tokens=max_tokens, temperature=0.5)
+                last = (r.choices[0].message.content or "").strip()
+                if last:
+                    return last
+            except Exception:
+                if attempt == 2:
+                    return ""
+                time.sleep(3)
+        return last
 
     bank_vecs = []
     start, page = 0, 1000
@@ -590,27 +615,27 @@ def main():
                     bank_line = f"Nearest train frames show actions: {bank_pred}.\n"
 
                 votes_raw, votes_norm = [], []
+                img2_note = ("IMAGE 2 = zoom on the object/region the question "
+                             "references." if g and (g["head"] or g["rels"])
+                             else "IMAGE 2 = center zoom of the same frame.")
+                vprompt = (
+                    f"Question: {item['q']}\n"
+                    f"Question type: {qt}. Your FINAL line must be {allowed_final(qt)}.\n"
+                    f"{graph_line}{det_line}{bank_line}"
+                    f"Perception check (grid cells): {perception}\n"
+                    f"Retrieved captions of visually similar train moments:\n{caps}\n"
+                    "Reason 1-2 short sentences " + cite + ", then "
+                    "on its own line: FINAL: <answer>")
+                vcontent = [
+                    {"type": "text", "text": (
+                        "IMAGE 1 = question frame with NUMBERED object masks. "
+                        f"{img2_note} Answer ONLY about these images.\n" + vprompt)},
+                    {"type": "image_url", "image_url": {"url": som_url}},
+                    {"type": "image_url", "image_url": {"url": zoom_url}},
+                ]
                 for vi, vm in enumerate(VOTE_MODELS):
-                    img2_note = ("IMAGE 2 = zoom on the object/region the question "
-                                 "references." if g and (g["head"] or g["rels"])
-                                 else "IMAGE 2 = center zoom of the same frame.")
-                    vprompt = (
-                        f"Question: {item['q']}\n"
-                        f"Question type: {qt}. Your FINAL line must be {allowed_final(qt)}.\n"
-                        f"{graph_line}{det_line}{bank_line}"
-                        f"Perception check (grid cells): {perception}\n"
-                        f"Retrieved captions of visually similar train moments:\n{caps}\n"
-                        "Reason 1-2 short sentences " + cite + ", then "
-                        "on its own line: FINAL: <answer>")
-                    content = [
-                        {"type": "text", "text": (
-                            "IMAGE 1 = question frame with NUMBERED object masks. "
-                            f"{img2_note} Answer ONLY about these images.\n" + vprompt)},
-                        {"type": "image_url", "image_url": {"url": som_url}},
-                        {"type": "image_url", "image_url": {"url": zoom_url}},
-                    ]
                     temp = 0.7 if "qwen" in vm else 0.2
-                    a, r = llm([{"role": "user", "content": content}],
+                    a, r = llm([{"role": "user", "content": vcontent}],
                                max_tokens=200, temperature=temp, model=vm)
                     m2 = re.search(r"FINAL\s*[=:]\s*(.+)", a, re.IGNORECASE)
                     fin = m2.group(1).strip().splitlines()[0][:120] if m2 else ""
@@ -618,6 +643,17 @@ def main():
                     votes_raw.append({"model": vm, "final": fin, "norm": nv})
                     if nv != "?":
                         votes_norm.append((nv, vm))
+                # local surgical voter (llama-server GGUF of NVIDIA
+                # Qwen2.5-VL-7B-Surg-CholecT50) - one vote, prio 2
+                if voter is not None:
+                    va = llm_voter([{"role": "user", "content": vcontent}])
+                    m4 = re.search(r"FINAL\s*[=:]\s*(.+)", va, re.IGNORECASE)
+                    vfin = m4.group(1).strip().splitlines()[0][:120] if m4 else ""
+                    vnv = norm_vote(vfin, qt)
+                    votes_raw.append({"model": args.voter_model, "final": vfin,
+                                      "norm": vnv})
+                    if vnv != "?":
+                        votes_norm.append((vnv, "surg"))
 
                 # detector vote (tools): concepts among instrument vocab
                 det_vote = None
@@ -627,6 +663,17 @@ def main():
                     if dts:
                         det_vote = ",".join(dts)
                         votes_norm.append((det_vote, "detector"))
+                # bool presence vote (asymmetric): if the question asks whether
+                # an object exists and the detector SEES it -> deterministic
+                # True; absence stays with the ensemble (detectors miss things)
+                if qt == "bool" and som_meta:
+                    ql_b = item["q"].lower()
+                    seen = sorted({m["canon"] for m in som_meta
+                                   if m["canon"] in ql_b
+                                   or m["canon"].replace("_", " ") in ql_b})
+                    if seen:
+                        votes_norm.append(("true", "detector"))
+                        det_vote = det_vote or ",".join(seen)
                 # graph vote: relation chain narrows to a single (or all-in-vocab)
                 # survivor set -> vote it (deterministic geometry)
                 gv = None
@@ -666,7 +713,7 @@ def main():
                     votes_norm.append((norm_vote(bank_pred, qt), "bank"))
 
                 prio = {"gpt-6-luna": 3, "detector": 3, "graph": 2,
-                        "qwen3-vl-235b-a22b-instruct": 2,
+                        "qwen3-vl-235b-a22b-instruct": 2, "surg": 2,
                         "region": 2, "enumeration": 1, "bank": 0}
                 cnt = Counter(n for n, _ in votes_norm)
                 top = cnt.most_common()

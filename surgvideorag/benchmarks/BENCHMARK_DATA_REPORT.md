@@ -232,6 +232,14 @@ download is the remaining work item for a full run.
 | v2 | + grid overlay, structured perception, closed-vocab FINAL, 6-vote ensemble, bank k-NN, action verbs | 0.420 | 0.480 | 0.660 |
 | v3 | + Set-of-Mark (Surgical SAM 3.1 numbered masks), detector vote, region vote | **0.520** | 0.540 | 0.660 |
 | v4 | + strict spatial graph, directed native-resolution crops, graph vote | 0.500 | 0.540 | 0.660 |
+| v5 | + temporal t±8 frames, 1536px main, CLAHE (raw pixels for colour), template exemplars, verify pass, reasoning boost, deterministic bool presence | **0.620** | 0.600 | 0.720 |
+
+**v5 is the current best.** Paired on the identical 50 questions it beats v4
++8/−2. The three losses in the first v5 run were all colour rows — CLAHE
+shifts L-channel lightness and confuses silver/white/gray, so colour
+questions now read raw pixels (same lesson as the SoM mask-tint regression).
+At n=50 the noise floor is ~±10 rows: v5's advantage is suggestive and awaits
+500Q verification.
 
 ### 7.2 Scaled run (100Q, v4 pipeline, seed 7)
 
@@ -360,13 +368,14 @@ records the model id and the date.
 
 | Artefact | Path |
 |---|---|
-| Visual benchmark harness (v1 -> v4) | `surgvideorag/benchmarks/eval_visual_ssgqa.py`, `eval_visual_ssgqa_v2.py`, `eval_visual_ssgqa_v3.py`, `eval_visual_ssgqa_v4.py` |
+| Visual benchmark harness (v1 -> v5) | `surgvideorag/benchmarks/eval_visual_ssgqa.py`, `eval_visual_ssgqa_v2.py`, `eval_visual_ssgqa_v3.py`, `eval_visual_ssgqa_v4.py`, `eval_visual_ssgqa_v5.py` |
+| Template exemplar index | `surgvideorag/benchmarks/template_index.py` (mines 7,771 templates with >=10 train siblings; cached `template_index.json`) |
 | Set-of-Mark generator | `C:\Users\HPDRAG~1\AppData\Local\Temp\opencode\som_gen.py` (writes `benchmarks/som/`) |
 | Spatial graph resolver | `surgvideorag/benchmarks/spatial_graph.py` |
 | Judges | `surgvideorag/benchmarks/judge_reasoning.py` (strict, with grounding), `judge_semantic.py` (correctness only) |
 | Template mining + oracle | `C:\Users\HPDRAG~1\AppData\Local\Temp\opencode\template_oracle.py` |
 | Bank ingest | `surgvideorag/scripts/ingest_cholect45_ssgqa.py` |
-| Result sets | `benchmarks/visual_ssgqa_gpt6.jsonl` (v1), `visual_ssgqa_v2.jsonl`, `visual_ssgqa_v3.jsonl`, `visual_ssgqa_v4.jsonl`, `visual_ssgqa_100q.jsonl` + matching `judged_semantic_*.jsonl` |
+| Result sets | `benchmarks/visual_ssgqa_gpt6.jsonl` (v1), `visual_ssgqa_v2.jsonl`, `visual_ssgqa_v3.jsonl`, `visual_ssgqa_v4.jsonl`, `visual_ssgqa_v5.jsonl`, `visual_ssgqa_100q.jsonl` + matching `judged_semantic_*.jsonl` |
 | Oracle + template dump | `benchmarks/v2_template_oracle.json` |
 | Annotations used by the oracle | `C:\Users\HPDRAG~1\AppData\Local\Temp\opencode\cholect45_ann\` (VID79/80 + VID01/06/51 instrument/target) |
 | Session log | `memory/2026-10-21.md` |
