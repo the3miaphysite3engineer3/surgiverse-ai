@@ -34,6 +34,15 @@ Same question sample (SSG-QA, held-out VID79/80, seed 7):
 | **v5 levers** | 50 | **0.620** | 0.600 | 0.720 |
 | v6 lever stack | 50 | 0.620 | 0.620 | 0.780 |
 | **v4 scaled** | **100** | **0.510** [0.410-0.610] | 0.530 | **0.740** [0.650-0.820] |
+| **v5 scaled** | **100** | **0.510** [0.413-0.606] | 0.510 | 0.710 |
+
+**Read the last two rows together**: on the identical 100 questions v4 and v5
+are exactly tied on strict (+7/−7 paired), and the 50Q column overstates
+absolute performance (easier sample, ±3 run variance — the 50Q rows re-scored
+28/50 inside the 100Q run). Absolute accuracy of every config since v4 is
+**~0.51**; the prompt-lever work bought robustness, not points. The score
+tiers that remain untried are the trained-perception ones in
+`docs/TRAINING_OPTIONS.md` (A3 presence classifier first).
 
 Metric definitions and the oracle/template analyses that bound what is
 achievable without fine-tuning are in the report, sections 5.3 and 7.

@@ -234,15 +234,22 @@ download is the remaining work item for a full run.
 | v4 | + strict spatial graph, directed native-resolution crops, graph vote | 0.500 | 0.540 | 0.660 |
 | v5 | + temporal t±8 frames, 1536px main, CLAHE (raw pixels for colour), template exemplars, verify pass, reasoning boost, deterministic bool presence | **0.620** | 0.600 | 0.720 |
 | v6 | + 9 non-fine-tuning levers: multi-scale temporal t±4/t±16 + motion map, 1280px crops, precision-first lists, 9-voter ensemble (+glm-5.3-flash, +minimax-m3, 4th 235b), self-consistency (count/colour), two-pass perception, paraphrase voting, colour core crops, geometric referent | **0.620** | 0.620 | 0.780 |
+| **v5 scaled** | **100** | **0.510** [0.413-0.606] | **0.510** | **0.710** |
+| v4 scaled | 100 | 0.510 [0.410-0.610] | 0.530 | 0.740 [0.650-0.820] |
 
-**v5 and v6 tie on strict at 50Q** (paired +1/−1). v6 churns 24% of answers
-(12/50) — it changes *which* answer you get far more often than whether it is
-right — and buys +1 judge and +3 lenient rows at ~2× call cost. The one loss is
-instructive: SAM mislabels the top-mid mask `omentum` where gold says `liver`,
-and all 11 voters repeat the detector's label — no prompt lever fixes a wrong
-mask. The one gain is a relation-count ("both to the left of" → 5) that v5
-missed. Per the noise rule (±10 rows at n=50) neither config is proven better;
-the 500Q run stays the gate, and on strict-per-dollar it should run on **v5**.
+**THE 100Q CORRECTION (2026-11-03).** v5 run on the identical 100 questions as
+the v4-100Q baseline (verified 100/100 overlap) scores **exactly the same**:
+strict 0.510 = 0.510, paired +7/−7, and slightly *behind* on judge (0.510 vs
+0.530) and lenient (0.710 vs 0.740). The 50Q evolution table above is a valid
+*relative* comparison — every version ran on the same fixed 50-question sample
+— but the sample is easier than average and single runs swing ±3 rows (the
+50Q-sample rows re-scored 28/50 inside the 100Q run vs 31/50 in the dedicated
+run). The publishable number is **0.51 [0.41, 0.61] at n=100, and v4 = v5 = v6
+within noise**. Prompt-side levers improved robustness and diagnostics but did
+not move absolute accuracy. The one mechanism with measured headroom is the
+trained-perception tier (A3/A4 in `docs/TRAINING_OPTIONS.md`): the SAM
+mislabel row (11/11 voters repeating a wrong `omentum` label) and the
+silver/white lightness cluster are both detector failures no prompt can fix.
 
 ### 7.2 Scaled run (100Q, v4 pipeline, seed 7)
 

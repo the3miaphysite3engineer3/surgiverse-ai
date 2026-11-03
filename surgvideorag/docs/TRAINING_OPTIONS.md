@@ -184,6 +184,15 @@ reduced-payload fallback). The single anatomy loss was a SAM mislabel
 (`omentum` in the top-mid cell, gold `liver`) that all 11 voters repeated —
 prompt levers cannot fix a wrong mask; that needs A3/A4.
 
+**TESTED at 100Q (2026-11-03, v5 on the v4-100Q question set): strict 0.510 =
+v4's 0.510, paired +7/−7; judge 0.510 (v4 0.530), lenient 0.710 (v4 0.740).**
+This closes the question: the entire non-training lever programme (v5's six
+levers, v6's nine) is **measured at zero absolute effect** — the 50Q gains were
+sample ease plus ±3 run variance. The §4 estimates above are all refuted as a
+stack; do not invest further in prompt-side levers. §5's recommendation is
+revised: skip straight to **A3 (trained presence classifier)**, then 500Q on
+whatever config results — one 500Q run, on the final config, not before.
+
 ## 5. Recommended sequence
 
 1. **500Q v5** — 13 h, no GPU. Without it every number below is unverifiable.
