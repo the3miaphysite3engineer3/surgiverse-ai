@@ -233,13 +233,16 @@ download is the remaining work item for a full run.
 | v3 | + Set-of-Mark (Surgical SAM 3.1 numbered masks), detector vote, region vote | **0.520** | 0.540 | 0.660 |
 | v4 | + strict spatial graph, directed native-resolution crops, graph vote | 0.500 | 0.540 | 0.660 |
 | v5 | + temporal t±8 frames, 1536px main, CLAHE (raw pixels for colour), template exemplars, verify pass, reasoning boost, deterministic bool presence | **0.620** | 0.600 | 0.720 |
+| v6 | + 9 non-fine-tuning levers: multi-scale temporal t±4/t±16 + motion map, 1280px crops, precision-first lists, 9-voter ensemble (+glm-5.3-flash, +minimax-m3, 4th 235b), self-consistency (count/colour), two-pass perception, paraphrase voting, colour core crops, geometric referent | **0.620** | 0.620 | 0.780 |
 
-**v5 is the current best.** Paired on the identical 50 questions it beats v4
-+8/−2. The three losses in the first v5 run were all colour rows — CLAHE
-shifts L-channel lightness and confuses silver/white/gray, so colour
-questions now read raw pixels (same lesson as the SoM mask-tint regression).
-At n=50 the noise floor is ~±10 rows: v5's advantage is suggestive and awaits
-500Q verification.
+**v5 and v6 tie on strict at 50Q** (paired +1/−1). v6 churns 24% of answers
+(12/50) — it changes *which* answer you get far more often than whether it is
+right — and buys +1 judge and +3 lenient rows at ~2× call cost. The one loss is
+instructive: SAM mislabels the top-mid mask `omentum` where gold says `liver`,
+and all 11 voters repeat the detector's label — no prompt lever fixes a wrong
+mask. The one gain is a relation-count ("both to the left of" → 5) that v5
+missed. Per the noise rule (±10 rows at n=50) neither config is proven better;
+the 500Q run stays the gate, and on strict-per-dollar it should run on **v5**.
 
 ### 7.2 Scaled run (100Q, v4 pipeline, seed 7)
 

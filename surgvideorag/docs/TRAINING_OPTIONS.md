@@ -173,6 +173,17 @@ verify; at n=50 the noise floor is ~±10 rows, so these only become measurable a
 
 Stacked: plausibly **0.62 → 0.66–0.70**. Combined with A3, **0.68–0.74**.
 
+**TESTED at 50Q (2026-11-03, all 9 stacked as v6): strict 0.620 — identical to
+v5, paired +1/−1.** Judge 0.600→0.620, lenient 0.720→0.780. The stack churns
+24% of answers (12/50) with net-zero strict effect: the per-lever estimates
+above were optimistic, and at n=50 each is unverifiable anyway. Cost is ~2×
+v5 per row (11.7 votes + self-consistency/two-pass/paraphrase calls).
+Fire rates were healthy (temporal 50/50, paraphrase 50/50, selfcons 21/21,
+two-pass 16, colour cores 8, geo referent 19; empty finals 5% after the
+reduced-payload fallback). The single anatomy loss was a SAM mislabel
+(`omentum` in the top-mid cell, gold `liver`) that all 11 voters repeated —
+prompt levers cannot fix a wrong mask; that needs A3/A4.
+
 ## 5. Recommended sequence
 
 1. **500Q v5** — 13 h, no GPU. Without it every number below is unverifiable.

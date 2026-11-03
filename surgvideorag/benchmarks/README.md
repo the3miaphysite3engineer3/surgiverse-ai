@@ -12,6 +12,7 @@ Surgical video QA benchmarks and everything needed to reproduce the numbers in
 | `eval_visual_ssgqa_v3.py` | v3 - + Set-of-Mark: numbered Surgical SAM 3.1 masks on the frame, detector object list in prompts, detector + region votes |
 | `eval_visual_ssgqa_v4.py` | v4 - + strict spatial graph (`spatial_graph.py`), directed native-resolution crops of the referenced object/region |
 | `eval_visual_ssgqa_v5.py` | v5 (current best) - + temporal t±8 frames, 1536px main image, CLAHE (raw pixels for colour), few-shot template exemplars, verify pass, reasoning boost, deterministic bool-presence vote |
+| `eval_visual_ssgqa_v6.py` | v6 - + multi-scale temporal t±4/t±16 + motion map, 1280px crops, precision-first lists, 9-voter ensemble (+glm-5.3-flash, +minimax-m3), self-consistency (count/colour), two-pass perception, paraphrase voting, colour core crops, geometric referent fallback |
 | `template_index.py` | mines 7,771 question templates (>=10 train siblings) into a compact exemplar index (`template_index.json`) for few-shot prompting |
 | `spatial_graph.py` | deterministic relation resolver: parses "left of the white thing" against mask geometry + mean RGB colors |
 | `judge_semantic.py` | semantic-correctness judge (deepseek-v4-flash-0731, one-line verdicts, resume-safe) |
@@ -31,6 +32,7 @@ Same question sample (SSG-QA, held-out VID79/80, seed 7):
 | v3 Set-of-Mark | 50 | 0.520 | 0.540 | 0.660 |
 | v4 graph+crops | 50 | 0.500 | 0.540 | 0.660 |
 | **v5 levers** | 50 | **0.620** | 0.600 | 0.720 |
+| v6 lever stack | 50 | 0.620 | 0.620 | 0.780 |
 | **v4 scaled** | **100** | **0.510** [0.410-0.610] | 0.530 | **0.740** [0.650-0.820] |
 
 Metric definitions and the oracle/template analyses that bound what is
