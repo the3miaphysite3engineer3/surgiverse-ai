@@ -8,6 +8,8 @@ Reference papers and the architecture deck.
 - `download.txt` - paper source notes
 - `TRAINING_OPTIONS.md` - what can be trained on 2xT4 / 12 GB Ada, what it
   costs, what it is expected to buy, plus the non-training levers
+- `RETRIEVAL_BENCHMARK.md` - the retrieval-only evaluation track (triplet
+  ground truth, two retrieval modes, baseline grid)
 
 External references for this project:
 - Cholec80 (Twinanda et al. 2016), CholecT45 / CholecT50 (Nwoye & Padoy)
