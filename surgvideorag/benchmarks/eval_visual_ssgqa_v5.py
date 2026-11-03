@@ -388,6 +388,10 @@ def main():
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--k-rerank", type=int, default=20)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "visual_ssgqa_v5.jsonl"))
+    ap.add_argument("--exclude-jsonl", default="",
+                    help="comma-separated result jsonl files whose (vid,frame,q) "
+                         "keys are removed from the pool before sampling, e.g. "
+                         "previous runs; guarantees a disjoint sample")
     ap.add_argument("--frame-dir", default=str(Path(__file__).resolve().parent / "frames"))
     ap.add_argument("--voter-url", default=os.environ.get("VOTER_URL", ""),
                     help="OpenAI-compatible local surgical voter, e.g. "
@@ -408,6 +412,18 @@ def main():
     for vid in EVAL_VIDS:
         pool += load_qas(vid)
     import random
+    if args.exclude_jsonl:
+        excl = set()
+        for p in args.exclude_jsonl.split(","):
+            p = p.strip()
+            if p and os.path.exists(p):
+                for l in open(p, encoding="utf-8"):
+                    r = json.loads(l)
+                    excl.add((r["vid"], r["frame"], r["q"]))
+        before = len(pool)
+        pool = [x for x in pool if (x["vid"], x["frame"], x["q"]) not in excl]
+        print(f"excluding {before - len(pool)} previously-run questions; "
+              f"pool {before} -> {len(pool)}")
     sample = random.Random(args.seed).sample(pool, min(args.n, len(pool)))
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -448,11 +464,22 @@ def main():
     bank_vecs = []
     start, page = 0, 1000
     while True:
-        rows = (sb.table("embeddings")
-                .select("id,clip_id,corpus,video_id,start_s,end_s,caption,caption_detailed,"
-                        "ssgqa_keyframes,embedding")
-                .eq("corpus", CORPUS).order("id")
-                .range(start, start + page - 1).execute().data or [])
+        rows = None
+        for attempt in range(6):  # transient DNS/network blips killed a run
+            try:
+                rows = (sb.table("embeddings")
+                        .select("id,clip_id,corpus,video_id,start_s,end_s,caption,caption_detailed,"
+                                "ssgqa_keyframes,embedding")
+                        .eq("corpus", CORPUS).order("id")
+                        .range(start, start + page - 1).execute().data or [])
+                break
+            except Exception as e:
+                if attempt == 5:
+                    raise
+                wait = 10 * (attempt + 1)
+                print(f"bank fetch retry {attempt + 1}/6 after {wait}s "
+                      f"({str(e)[:80]})")
+                time.sleep(wait)
         if not rows:
             break
         for r in rows:
