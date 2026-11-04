@@ -73,11 +73,35 @@ not caption semantics, is what makes surgical QA retrieval work, and the
 template index (7,771 templates with ≥10 train siblings) is the asset that
 exploits it.
 
-### Track 1 — frame → clip (pending)
+## Head-to-head + fusion (117 shared queries: frame + question both available)
 
-SurgMotion-ViT-L (the production encoder) vs random vs CLIP ViT-B/32 against
-triplet-overlap gold. Stage running; table lands in `results_track1.json`.
-→ DONE, table above.
+| method | gold | R@5 | MRR-strict | nDCG@10 | n |
+|---|---|---|---|---|---|
+| rrf (question) | T2 | 0.952 | 0.604 | 0.760 | 21 |
+| surgmotion (frame) | T2 | 0.686 | 0.484 | 0.553 | 21 |
+| **fuse (both, equal)** | **T2** | 0.914 | **0.773** | **0.771** | 21 |
+| rrf (question) | T1 | 0.336 | – | 0.222 | 103 |
+| surgmotion (frame) | T1 | 0.668 | – | **0.392** | 103 |
+| **fuse (both, equal)** | **T1** | 0.507 | – | 0.305 | 103 |
+
+*(random on this subset: T2 nDCG 0.592 — saturated, see note; T1 nDCG 0.244)*
+
+**Findings.**
+1. Each specialist wins its own track: SurgMotion on visual matching
+   (0.392 vs RRF's 0.222 — question-text matching is *worse than random* at
+   finding triplet-similar moments), RRF on question routing (0.760 vs 0.553;
+   SurgMotion cannot even run question-only queries).
+2. **Equal-weight fusion is not a free win**: it *gains* on the question gold
+   (MRR-strict 0.604 → **0.773** — the visual signal adds answer-discrimination
+   that text cannot see) but *loses* on the visual gold (nDCG 0.392 → 0.305 —
+   text signal injects noise into visual ranking).
+3. Design conclusion: fusion must be **signal-weighted** (visual-dominated when
+   a frame is present, text-dominated for text-only queries). Equal weights are
+   the naive baseline; the weighted version is the system contribution. Any
+   weight tuning must happen on train-split data, not this gold.
+4. Caveat: T2 rows here are the saturated 21-query subset (random MRR-strict
+   0.635 is an artifact); the authoritative T2 numbers are the 2,000-query
+   table above. T1 rows (n=103) are solid.
 
 ## What is already released / reusable
 
@@ -86,6 +110,7 @@ triplet-overlap gold. Stage running; table lands in `results_track1.json`.
   template inventory via `template_index.mask`
 - `zip_index.json` — 90,728-entry CholecT45 zip index (frames + annotations)
 - triplet label maps for all 45 VIDs (`retrieval_cache/triplets.json`)
+- `headtohead.py` - cross-evaluation + fusion of the two rankers on shared queries
 
 ## Planned next steps
 
