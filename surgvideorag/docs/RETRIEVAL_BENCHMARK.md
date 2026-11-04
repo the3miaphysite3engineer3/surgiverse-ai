@@ -103,6 +103,41 @@ exploits it.
    0.635 is an artifact); the authoritative T2 numbers are the 2,000-query
    table above. T1 rows (n=103) are solid.
 
+4. Caveat: T2 rows here are the saturated 21-query subset (random MRR-strict
+   0.635 is an artifact); the authoritative T2 numbers are the 2,000-query
+   table above. T1 rows (n=103) are solid.
+
+## Signal-weighted fusion: tuned on train, tested on eval
+
+`tune_fusion.py` sweeps the visual/text weight w on **train-side queries only**
+(222 bank keyframe QAs, self-clip excluded; weighted RRF). Result:
+
+| w(visual) | T2 nDCG | T1 nDCG | mean |
+|---|---|---|---|
+| 0.0 (text) | **0.800** | 0.305 | **0.553** |
+| 0.5 | 0.613 | 0.415 | 0.514 |
+| 1.0 (visual) | 0.296 | **0.495** | 0.396 |
+
+**No single weight helps both tasks** — the question task prefers pure text,
+the visual task prefers pure visual, monotonically. So the train-tuned policy
+is *routing* (task-conditional weights), not fusion. `tuned_eval.py` tests it
+untouched on the 117 eval queries:
+
+| policy | T2 nDCG | T2 MRR-s | T1 nDCG |
+|---|---|---|---|
+| text-only (w=0, train-tuned) | 0.760 | 0.604 | 0.222 |
+| equal fusion (w=0.5) | 0.771 | **0.773** | 0.305 |
+| visual-only (w=1, train-tuned) | 0.553 | 0.484 | **0.392** |
+| **routed (task-conditional)** | 0.760 | 0.604 | **0.392** |
+
+**Outcome.** Routing dominates naive fusion as a deployment policy: it keeps
+the best visual-track number (0.392 vs 0.305, +29% relative) at no meaningful
+question-track cost (0.760 vs 0.771 nDCG is a wash at n=21). The apparent
+equal-fusion MRR-strict gain on T2 (0.773) rests on the saturated 21-query
+subset and does not survive the tuning procedure — treat it as unproven.
+The remaining T2 headroom (answer-discrimination that text cannot see) needs
+a semantic cross-encoder or stronger visual features, not a better weight.
+
 ## What is already released / reusable
 
 - 252-clip leakage-free bank (cholect45-ssgqa, VID79/80 excluded) in Supabase
