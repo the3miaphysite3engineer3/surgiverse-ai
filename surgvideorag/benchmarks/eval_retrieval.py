@@ -171,8 +171,8 @@ def load_triplets():
     d = json.load(open(CACHE / "triplets.json"))
     t = d["triplets"]
     for vid in t:
-        t[vid]["frames"] = {int(k): tuple(v) for k, v in
-                            t[vid]["frames"].items()}
+        t[vid]["frames"] = {int(k): (set(v[0]), set(v[1]), set(v[2]))
+                            for k, v in t[vid]["frames"].items()}
     return t
 
 
@@ -686,8 +686,10 @@ def stage_track1(args):
     d = np.load(qp, allow_pickle=True)
     keys = json.loads(str(d["keys"]))
     emb = json.loads(str(d["emb"]))
-    qids = [k for k in keys if tuple(k.split(":")) in
-            {(v, f) for v, f in queries}]
+    qids = [k for k in keys
+            if k.split(":")[1].isdigit()
+            and (k.split(":")[0], int(k.split(":")[1])) in
+            {(v, int(f)) for v, f in queries}]
     log(f"t1 queries with embeddings: {len(qids)}")
 
     bemb = {}

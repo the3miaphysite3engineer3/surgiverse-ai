@@ -37,6 +37,23 @@ answer-consistent moment — template matching cannot see answers) and
 
 ## Results (2026-11-04, first run)
 
+### Track 1 — frame → clip (117 eval frames sampled from 1,266; 252/252 candidates labelled)
+
+| method | R@5 | R@10 | MRR | nDCG@10 |
+|---|---|---|---|---|
+| random | 0.513 | 0.498 | 0.671 | 0.256 |
+| SurgMotion-ViT-L (production encoder) | **0.668** | 0.646 | **0.746** | **0.392** |
+| CLIP ViT-B/32 | pending (HF weight download failing) | — | — | — |
+
+**Reading.** Random is high by construction — cholecystectomy frames share a
+target profile (gallbladder + grasper is near-universal), so chance already
+lands on partially-relevant moments. The honest comparison is the graded
+nDCG@10: **SurgMotion lifts +0.136 over random (0.392 vs 0.256, a 53 % relative
+gain)** with no fine-tuning, purely from frozen features of 64-frame windows.
+That is the "visual retrieval works but is far from saturated" number: ~0.39
+nDCG leaves clear headroom for the reranking and template tracks, which is
+exactly the two-stage story of the paper.
+
 ### Track 2 — question → clip (2,000 eval QAs sampled, 1,202 judgeable = 75%)
 
 | method | R@5 | R@10 | MRR | MRR-strict | nDCG@10 |
@@ -60,6 +77,7 @@ exploits it.
 
 SurgMotion-ViT-L (the production encoder) vs random vs CLIP ViT-B/32 against
 triplet-overlap gold. Stage running; table lands in `results_track1.json`.
+→ DONE, table above.
 
 ## What is already released / reusable
 
