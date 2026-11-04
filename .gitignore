@@ -52,3 +52,6 @@ __pycache__/
 # ===== OS =====
 Thumbs.db
 .DS_Store
+
+# retrieval harness heavy caches (embeddings) - keep small label/json caches
+surgvideorag/benchmarks/retrieval_cache/*.npz
