@@ -107,6 +107,41 @@ exploits it.
    0.635 is an artifact); the authoritative T2 numbers are the 2,000-query
    table above. T1 rows (n=103) are solid.
 
+## Answer-set voting: the first real T2 gain (2026-11-05)
+
+Each template's **train top-8 answers** (`template_index.json`, train split
+only) define an answer prior. A candidate clip whose keyframe QAs — at the
+same template — *give* one of those frequent train answers is likely
+answer-consistent. This attacks the measured answer-blindness of text
+matching with zero API cost and zero training.
+
+Same 2,000-query eval set, same gold (deduplicated to 805 unique judgeable
+question texts; index-covered: 741):
+
+| method | R@5 | MRR-strict | nDCG@10 |
+|---|---|---|---|
+| random | 0.249 | 0.228 | 0.187 |
+| bm25 | 0.278 | 0.263 | 0.216 |
+| rrf2 (previous deployed) | 0.748 | 0.499 | 0.587 |
+| **rrf3 (bm25+template+answerset)** | **0.795** | **0.586** | **0.686** |
+| answerset alone (index-covered only) | 1.000 | 0.788 | 0.926 |
+| template-oracle (upper bound) | 1.000 | 0.589 | 0.841 |
+
+**Reading.** rrf3 is the new deployed method: **+17 % nDCG (0.587 → 0.686)
+and +17 % MRR-strict (0.499 → 0.586)** over the previous best deployable
+ranker, on every judgeable query (falls back to rrf2 for templates without a
+train index entry). Answer-set alone exceeds the template-oracle because the
+oracle is only an upper bound for *template-signal* methods — answer-prior
+information is orthogonal and stronger.
+
+**Honest framing for the paper.** The answer prior is train-side and fully
+deployable, but its strength reflects SSG-QA's templated construction: for
+most templates the train answer distribution is dominated by one answer, so
+"answer-prior retrieval" partially performs answer *prediction*. Report it as
+a property of templated surgical QA benchmarks — structure ≫ caption
+semantics — which is the paper's central claim, now demonstrated at two
+levels (template and answer granularity).
+
 ## Signal-weighted fusion: tuned on train, tested on eval
 
 `tune_fusion.py` sweeps the visual/text weight w on **train-side queries only**
