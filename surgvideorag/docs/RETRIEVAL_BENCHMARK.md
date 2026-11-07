@@ -107,6 +107,44 @@ exploits it.
    0.635 is an artifact); the authoritative T2 numbers are the 2,000-query
    table above. T1 rows (n=103) are solid.
 
+## Track 1 grading audit (2026-11-06): gold breadth was depressing the score
+
+`audit_track1.py` recomputes Track 1 (same 103 eval frames, same SurgMotion
+rankings) under three gold definitions. CholecT45 labels are per-frame and
+bank clips carry second windows, so instead of the harness's 8-sampled-frame
+aggregation we can also ask whether a clip **contains** the query's surgical
+state at any single frame within its window (16,072 label frames scanned):
+
+| gold | SurgMotion nDCG@10 | random nDCG@10 | R@5-perfect | random R@5-perfect | chance-normalized | spearman(cos, gold) |
+|---|---|---|---|---|---|---|
+| agg (harness, 8-frame avg) | 0.392 | 0.244 | 0.388 | 0.227 | 0.196 | 0.151 |
+| needle (per-frame max) | 0.550 | 0.374 | 0.641 | 0.571 | 0.281 | 0.144 |
+| **verb** (needle over targets ∪ verbs) | 0.546 | 0.335 | **0.524** | 0.321 | **0.317** | **0.196** |
+
+Findings.
+
+1. **The agg gold is broad to the point of near-saturation on weak metrics.**
+   Median 7 clips sit at rel=1.0 per query (mean 15.2) and a query like
+   `{gallbladder}` matches rel>0 against ~2/3 of the pool: hit-rate@5 is 0.844
+   *for random*. The harness's "R@5 0.668" is recall-at-k (hits/min(|rel|,k),
+   precision-flavored on this gold) and "MRR 0.746" is any-relevant MRR -
+   both inflated by breadth. The correct paper metric for golds with tie mass
+   is **R@5-perfect** (a rel=1.0 clip in top 5) and **chance-normalized
+   nDCG** (`(m-r)/(1-r)`).
+2. **A sharper gold RAISES SurgMotion's measured separation** - the grading
+   was working against the method, not in its favour: chance-normalized nDCG
+   goes 0.196 (agg) -> 0.281 (needle) -> **0.317 (verb)**; R@5-perfect vs
+   random is +63% relative on the verb gold (0.524 vs 0.321), +71% on agg
+   (0.388 vs 0.227). Primary T1 gold for the paper = verb-needle ("contains
+   the same target AND same action somewhere in the clip"); keep agg as a
+   consistency column.
+3. **The coarse-feature ceiling is real and survives the audit.** Spearman
+   between SurgMotion cosine and graded gold is only 0.15-0.20 under every
+   gold variant, and the top-10 mean relevance exceeds the pool mean by just
+   0.125-0.182. Visual similarity carries genuine but weak label-state
+   information - A3 (trained presence classifier) remains the lever for the
+   missing points, not further gold engineering.
+
 ## Answer-set voting: the first real T2 gain (2026-11-05)
 
 Each template's **train top-8 answers** (`template_index.json`, train split
@@ -181,6 +219,7 @@ a semantic cross-encoder or stronger visual features, not a better weight.
 - `zip_index.json` — 90,728-entry CholecT45 zip index (frames + annotations)
 - triplet label maps for all 45 VIDs (`retrieval_cache/triplets.json`)
 - `headtohead.py` - cross-evaluation + fusion of the two rankers on shared queries
+- `audit_track1.py` + `retrieval_cache/audit_track1.json` - T1 gold audit (agg/needle/verb variants)
 
 ## Planned next steps
 
