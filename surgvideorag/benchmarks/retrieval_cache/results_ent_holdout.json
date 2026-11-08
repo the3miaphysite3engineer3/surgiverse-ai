@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "qid": "nLpb2TJWP6Y",
+   "label": "vik-grommet",
+   "family": "myringotomy",
+   "golds": [
+    "Ear_tube_placement_myringotomy"
+   ],
+   "n_windows": 2,
+   "gold_clips_in_bank": 3,
+   "video_r5": 0.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.0,
+   "window_r10": 0.5,
+   "window_r25": 1.0,
+   "rand_window_r10": 0.18,
+   "mean_gold_cos": 0.6441470980644226,
+   "mean_all_cos": 0.5515901744365692
+  },
+  {
+   "qid": "5ZK-TubbmYo",
+   "label": "nagpur-myringotomy",
+   "family": "myringotomy",
+   "golds": [
+    "Ear_tube_placement_myringotomy"
+   ],
+   "n_windows": 2,
+   "gold_clips_in_bank": 3,
+   "video_r5": 0.0,
+   "video_r10": 0.0,
+   "video_r25": 0.0,
+   "window_r5": 0.0,
+   "window_r10": 0.0,
+   "window_r25": 0.0,
+   "rand_window_r10": 0.14,
+   "mean_gold_cos": 0.5416028499603271,
+   "mean_all_cos": 0.5086125135421753
+  },
+  {
+   "qid": "gGWCVLrIZBI",
+   "label": "care-tympanoplasty",
+   "family": "tympanoplasty",
+   "golds": [
+    "Tympanoplasty_-_Ear_drum_hole_repair",
+    "Ear_drum_repair_tympanoplasty_with_lateral_graft"
+   ],
+   "n_windows": 2,
+   "gold_clips_in_bank": 12,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.5,
+   "window_r10": 1.0,
+   "window_r25": 1.0,
+   "rand_window_r10": 0.49,
+   "mean_gold_cos": 0.5818411409854889,
+   "mean_all_cos": 0.5985297858715057
+  },
+  {
+   "qid": "tR8_p4GKX3o",
+   "label": "fauquier-tonsillectomy",
+   "family": "tonsillectomy",
+   "golds": [
+    "Tonsillectomy"
+   ],
+   "n_windows": 3,
+   "gold_clips_in_bank": 3,
+   "video_r5": 0.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.0,
+   "window_r10": 0.3333333333333333,
+   "window_r25": 0.6666666666666666,
+   "rand_window_r10": 0.14,
+   "mean_gold_cos": 0.5683184266090393,
+   "mean_all_cos": 0.5202468633651733
+  }
+ ],
+ "summary": {
+  "n_videos": 4,
+  "video_r5": 0.25,
+  "video_r10": 0.75,
+  "video_r25": 0.75,
+  "window_r10": 0.4583333333333333,
+  "rand_window_r10": 0.2375
+ }
+}
