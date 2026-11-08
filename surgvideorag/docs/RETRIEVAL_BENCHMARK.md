@@ -145,6 +145,63 @@ Findings.
    information - A3 (trained presence classifier) remains the lever for the
    missing points, not further gold engineering.
 
+## Regime B - the cross-operator benchmark (2026-11-08): first table
+
+The original T1 regime is 94% duplicate lookup (94% of eval frames have an
+exact-state twin in the bank). Regime B is the deployment-realistic reframe:
+
+> **"You are in the middle of a cholecystectomy. Somewhere in the library
+> there is another surgeon handling the exact same situation. Find it."**
+
+Design (`stage_crossop.py`, pool `cross_operator_queries.json`):
+- query = a labeled frame from a **dataset** surgery (train side, in the bank)
+- bank = all 252 clips **minus the query's own video and its `_clean` twin**
+  ("other operator" = other VIDxx session; CholecT45 publishes no surgeon/
+  hospital IDs - stated honestly)
+- gold = max per-frame relevance inside the candidate clip window:
+  exact twin in another operation **1.0** · inclusive superset state **0.75** ·
+  same targets+verb, other instruments **0.5** · else graded Jaccard over
+  targets ∪ verbs
+- chance normalization `(m-r)/(1-r)` on nDCG@10, random = 10 shuffles/query
+
+Pool qualification (three filters, method-agnostic, frozen before any method
+ran): state must be labeled (no trivial empty-state matches: unlabeled frames
+'duplicate' everything), selective (≤ 200 bank twin frames - a state shared by
+~every other operation is a haystack, not a needle), and **bank-reachable**
+(the exact twin must fall inside a bank clip window; bank clips cover only
+~18% of each video's time, so this cuts headline support from 96.6% to
+87.2% of frames). 270 eligible queries (all 45/45 surgeries); graded n=152
+(3/source stratified sample + earlier legacy overlap; every graded query has
+an exact twin physically present in the bank).
+
+| method | R@5-perfect | MRR-to-perfect | nDCG@10 | chance-normalized nDCG |
+|---|---|---|---|---|
+| random | 0.117 | 0.000 | 0.427 | 0 (by construction) |
+| **SurgMotion (frozen)** | **0.237** | **0.180** | **0.540** | **0.197** |
+| spearman(cos, gold) | | | | 0.055 |
+
+Findings.
+1. **First non-lookup table.** Random R@5-perfect is 0.117 (not saturated -
+   the selectivity filter did its job). SurgMotion puts a truly correct clip
+   (exact state, other operation) in the top 5 for ~24% of queries, **2.03x
+   the random rate** (+103% relative).
+2. **Regime B is harder than regime A.** Chance-normalized nDCG 0.197 vs
+   0.317 under the T1 verb-gold (duplicate lookup). Which is the point: the
+   94%-duplicate regime flattered appearance matching; asking for the same
+   state *in different hands* costs ~0.12 normalized nDCG.
+3. **The appearance-state gap is even sharper here.** Spearman drops from
+   0.15-0.20 (T1) to 0.055: cosine similarity carries barely any signal for
+   *cross-operator state equivalence*. Strongest evidence yet for A3 - state
+   language, not pixels, is what regime B needs. 
+4. **Per-source spread is huge**: 0.20 (VID02) to 0.94 (VID52). Some
+   operations translate across surgeons almost perfectly, others collapse.
+   Worth a qualitative pass: the failures should sit on visually common but
+   semantically distinct states (same lesson as the VID79:3066 figure).
+
+Files: `stage_crossop.py` (embed/grade), `cross_operator_queries.json`
+(270-pool with bank-reachability audit), `surgmotion_xop.npz` (258 query
+embeddings), `results_crossop.json` (n=152 table + per-source nDCG).
+
 ## Answer-set voting: the first real T2 gain (2026-11-05)
 
 Each template's **train top-8 answers** (`template_index.json`, train split
