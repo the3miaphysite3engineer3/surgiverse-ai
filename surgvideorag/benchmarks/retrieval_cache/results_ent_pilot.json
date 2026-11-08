@@ -1,0 +1,366 @@
+{
+ "fine": [
+  {
+   "step": 1,
+   "name": "eardrum/malleus in view",
+   "q": "fine:step1",
+   "window": [
+    32.2,
+    34.8
+   ],
+   "gold": [
+    "Ear_tube_placement_myringotomy:clip0[0-64)"
+   ],
+   "n_gold": 1,
+   "r5": 0.0,
+   "mrr": 0.017241379310344827,
+   "ndcg": 0.0,
+   "gold_rank": {
+    "Ear_tube_placement_myringotomy:clip0[0-64)": 58
+   },
+   "top5": [
+    [
+     "Cochlear_implant_surgery:clip2[128-192)",
+     0.6695
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip3[192-256)",
+     0.6622
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.6622
+    ],
+    [
+     "Tonsillectomy:clip1[64-128)",
+     0.6517
+    ],
+    [
+     "Cochlear_implant_surgery:clip3[192-256)",
+     0.6467
+    ]
+   ],
+   "rand_r5": 0.02,
+   "rand_ndcg": 0.019335306045480123,
+   "myr_clip_ranks": [
+    58,
+    23,
+    8
+   ]
+  },
+  {
+   "step": 2,
+   "name": "myringotomy incision",
+   "q": "fine:step2",
+   "window": [
+    42.8,
+    45.2
+   ],
+   "gold": [
+    "Ear_tube_placement_myringotomy:clip0[0-64)"
+   ],
+   "n_gold": 1,
+   "r5": 0.0,
+   "mrr": 0.014285714285714285,
+   "ndcg": 0.0,
+   "gold_rank": {
+    "Ear_tube_placement_myringotomy:clip0[0-64)": 70
+   },
+   "top5": [
+    [
+     "Meniere_s_disease_-_Labyrinthectomy:clip4[256-320)",
+     0.6395
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.6393
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip3[192-256)",
+     0.6309
+    ],
+    [
+     "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip8[512-576)",
+     0.6283
+    ],
+    [
+     "Ear_tube_placement_myringotomy:clip1[64-128)",
+     0.6119
+    ]
+   ],
+   "rand_r5": 0.028,
+   "rand_ndcg": 0.02482739181652981,
+   "myr_clip_ranks": [
+    70,
+    29,
+    5
+   ]
+  },
+  {
+   "step": 3,
+   "name": "grommet mounted (off-ear)",
+   "q": "fine:step3",
+   "window": [
+    53.2,
+    55.8
+   ],
+   "gold": [],
+   "n_gold": 0,
+   "top3": [
+    [
+     "Tympanoplasty_-_Ear_drum_hole_repair:clip1[64-128)",
+     0.7384
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip3[192-256)",
+     0.7349
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.7247
+    ]
+   ]
+  },
+  {
+   "step": 4,
+   "name": "grommet seated in hole",
+   "q": "fine:step4",
+   "window": [
+    71.2,
+    73.8
+   ],
+   "gold": [
+    "Ear_tube_placement_myringotomy:clip2[128-175)"
+   ],
+   "n_gold": 1,
+   "r5": 0.0,
+   "mrr": 0.02564102564102564,
+   "ndcg": 0.0,
+   "gold_rank": {
+    "Ear_tube_placement_myringotomy:clip2[128-175)": 39
+   },
+   "top5": [
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.6556
+    ],
+    [
+     "Tympanoplasty_-_Ear_drum_hole_repair:clip1[64-128)",
+     0.6522
+    ],
+    [
+     "Cochlear_implant_surgery:clip2[128-192)",
+     0.6521
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip3[192-256)",
+     0.6516
+    ],
+    [
+     "Meniere_s_disease_-_Labyrinthectomy:clip4[256-320)",
+     0.6488
+    ]
+   ],
+   "rand_r5": 0.02,
+   "rand_ndcg": 0.016906597305380508,
+   "myr_clip_ranks": [
+    67,
+    39,
+    8
+   ]
+  }
+ ],
+ "ctx64": [
+  {
+   "step": 1,
+   "name": "eardrum/malleus in view",
+   "q": "ctx64:step1",
+   "window": [
+    1.5,
+    65.5
+   ],
+   "gold": [
+    "Ear_tube_placement_myringotomy:clip0[0-64)"
+   ],
+   "n_gold": 1,
+   "r5": 0.0,
+   "mrr": 0.024390243902439025,
+   "ndcg": 0.0,
+   "gold_rank": {
+    "Ear_tube_placement_myringotomy:clip0[0-64)": 41
+   },
+   "top5": [
+    [
+     "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip1[64-128)",
+     0.7156
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.7101
+    ],
+    [
+     "Cochlear_implant_surgery:clip2[128-192)",
+     0.7075
+    ],
+    [
+     "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip1[64-128)",
+     0.6994
+    ],
+    [
+     "Cochlear_implant_surgery:clip3[192-256)",
+     0.699
+    ]
+   ],
+   "rand_r5": 0.016,
+   "rand_ndcg": 0.014943822367399296,
+   "myr_clip_ranks": [
+    41,
+    27,
+    10
+   ]
+  },
+  {
+   "step": 2,
+   "name": "myringotomy incision",
+   "q": "ctx64:step2",
+   "window": [
+    12.0,
+    76.0
+   ],
+   "gold": [
+    "Ear_tube_placement_myringotomy:clip0[0-64)"
+   ],
+   "n_gold": 1,
+   "r5": 0.0,
+   "mrr": 0.023255813953488372,
+   "ndcg": 0.0,
+   "gold_rank": {
+    "Ear_tube_placement_myringotomy:clip0[0-64)": 43
+   },
+   "top5": [
+    [
+     "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip1[64-128)",
+     0.7166
+    ],
+    [
+     "Cochlear_implant_surgery:clip2[128-192)",
+     0.7093
+    ],
+    [
+     "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip1[64-128)",
+     0.7054
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.6979
+    ],
+    [
+     "Cochlear_implant_surgery:clip3[192-256)",
+     0.6964
+    ]
+   ],
+   "rand_r5": 0.023,
+   "rand_ndcg": 0.020935135106370895,
+   "myr_clip_ranks": [
+    43,
+    30,
+    7
+   ]
+  },
+  {
+   "step": 3,
+   "name": "grommet mounted (off-ear)",
+   "q": "ctx64:step3",
+   "window": [
+    22.5,
+    86.5
+   ],
+   "gold": [],
+   "n_gold": 0,
+   "top3": [
+    [
+     "Cochlear_implant_surgery:clip2[128-192)",
+     0.7362
+    ],
+    [
+     "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip1[64-128)",
+     0.7269
+    ],
+    [
+     "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip1[64-128)",
+     0.7236
+    ]
+   ]
+  },
+  {
+   "step": 4,
+   "name": "grommet seated in hole",
+   "q": "ctx64:step4",
+   "window": [
+    40.5,
+    104.5
+   ],
+   "gold": [
+    "Ear_tube_placement_myringotomy:clip2[128-175)"
+   ],
+   "n_gold": 1,
+   "r5": 0.0,
+   "mrr": 0.05263157894736842,
+   "ndcg": 0.0,
+   "gold_rank": {
+    "Ear_tube_placement_myringotomy:clip2[128-175)": 19
+   },
+   "top5": [
+    [
+     "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip1[64-128)",
+     0.7224
+    ],
+    [
+     "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+     0.7141
+    ],
+    [
+     "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip1[64-128)",
+     0.7079
+    ],
+    [
+     "Ear_tube_placement_myringotomy:clip1[64-128)",
+     0.698
+    ],
+    [
+     "Cochlear_implant_surgery:clip2[128-192)",
+     0.6936
+    ]
+   ],
+   "rand_r5": 0.023,
+   "rand_ndcg": 0.017136593696219376,
+   "myr_clip_ranks": [
+    61,
+    19,
+    4
+   ]
+  }
+ ],
+ "fine_summary": {
+  "n": 3,
+  "r5": 0.0,
+  "mrr": 0.019056039745694916,
+  "ndcg": 0.0,
+  "rand_r5": 0.02266666666666667,
+  "rand_ndcg": 0.020356431722463483,
+  "chance_normalized_ndcg": -0.02077942670338283,
+  "video_r10": 1.0,
+  "video_r10_random": 0.1256
+ },
+ "ctx64_summary": {
+  "n": 3,
+  "r5": 0.0,
+  "mrr": 0.03342587893443194,
+  "ndcg": 0.0,
+  "rand_r5": 0.020666666666666667,
+  "rand_ndcg": 0.017671850389996524,
+  "chance_normalized_ndcg": -0.01798976278651128,
+  "video_r10": 1.0,
+  "video_r10_random": 0.1256
+ }
+}
