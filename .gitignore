@@ -55,3 +55,7 @@ Thumbs.db
 
 # retrieval harness heavy caches (embeddings) - keep small label/json caches
 surgvideorag/benchmarks/retrieval_cache/*.npz
+
+cookies.txt
+*.cookies*
+
