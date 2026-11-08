@@ -8,6 +8,7 @@ kaggle.json
 .env.*
 !.env.example
 cookies.txt
+2cookies.txt
 *credentials*.json
 
 # ===== agent runtime state =====
@@ -57,5 +58,6 @@ Thumbs.db
 surgvideorag/benchmarks/retrieval_cache/*.npz
 
 cookies.txt
+2cookies.txt
 *.cookies*
 

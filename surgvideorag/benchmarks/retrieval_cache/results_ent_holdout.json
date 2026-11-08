@@ -59,6 +59,26 @@
    "mean_all_cos": 0.5985297858715057
   },
   {
+   "qid": "idNu5ATeP6g",
+   "label": "fauquier-stapedotomy",
+   "family": "stapedectomy",
+   "golds": [
+    "Stapedectomy_for_otosclerosis",
+    "Revision_Stapedectomy_for_otosclerosis"
+   ],
+   "n_windows": 5,
+   "gold_clips_in_bank": 9,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.2,
+   "window_r10": 0.4,
+   "window_r25": 0.8,
+   "rand_window_r10": 0.352,
+   "mean_gold_cos": 0.6419419646263123,
+   "mean_all_cos": 0.5894543528556824
+  },
+  {
    "qid": "tR8_p4GKX3o",
    "label": "fauquier-tonsillectomy",
    "family": "tonsillectomy",
@@ -73,17 +93,211 @@
    "window_r5": 0.0,
    "window_r10": 0.3333333333333333,
    "window_r25": 0.6666666666666666,
-   "rand_window_r10": 0.14,
+   "rand_window_r10": 0.08666666666666667,
    "mean_gold_cos": 0.5683184266090393,
    "mean_all_cos": 0.5202468633651733
+  },
+  {
+   "qid": "o0ERxv068-M",
+   "label": "vik-tonsillectomy",
+   "family": "tonsillectomy",
+   "golds": [
+    "Tonsillectomy"
+   ],
+   "n_windows": 4,
+   "gold_clips_in_bank": 3,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.75,
+   "window_r10": 0.75,
+   "window_r25": 0.75,
+   "rand_window_r10": 0.155,
+   "mean_gold_cos": 0.6699782907962799,
+   "mean_all_cos": 0.585620641708374
+  },
+  {
+   "qid": "2NLTARNN9e8",
+   "label": "vik-septoplasty",
+   "family": "septoplasty",
+   "golds": [
+    "Septoplasty_turbinate_reduction_surgery"
+   ],
+   "n_windows": 6,
+   "gold_clips_in_bank": 9,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.6666666666666666,
+   "window_r10": 0.6666666666666666,
+   "window_r25": 1.0,
+   "rand_window_r10": 0.3933333333333333,
+   "mean_gold_cos": 0.7002111772696177,
+   "mean_all_cos": 0.5406699875990549
+  },
+  {
+   "qid": "luDl5dLz1No",
+   "label": "mayo-parotidectomy",
+   "family": "parotidectomy",
+   "golds": [
+    "Parotidectomy"
+   ],
+   "n_windows": 23,
+   "gold_clips_in_bank": 9,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.9130434782608695,
+   "window_r10": 0.9565217391304348,
+   "window_r25": 1.0,
+   "rand_window_r10": 0.35739130434782607,
+   "mean_gold_cos": 0.3087399226167928,
+   "mean_all_cos": 0.2641700519167859
+  },
+  {
+   "qid": "PFYvKY8xgUQ",
+   "label": "mayo-cochlear",
+   "family": "cochlear implant",
+   "golds": [
+    "Cochlear_implant_surgery"
+   ],
+   "n_windows": 22,
+   "gold_clips_in_bank": 7,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.3181818181818182,
+   "window_r10": 0.4090909090909091,
+   "window_r25": 0.6363636363636364,
+   "rand_window_r10": 0.25272727272727274,
+   "mean_gold_cos": 0.5410892001607202,
+   "mean_all_cos": 0.5293164314194159
+  },
+  {
+   "qid": "D_UQS345C8w",
+   "label": "ucla-pituitary",
+   "family": "pituitary",
+   "golds": [
+    "Endoscopic_pituitary_surgery_-_transsphenoidal_approach"
+   ],
+   "n_windows": 5,
+   "gold_clips_in_bank": 6,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.2,
+   "window_r10": 0.2,
+   "window_r25": 0.6,
+   "rand_window_r10": 0.244,
+   "mean_gold_cos": 0.6388381958007813,
+   "mean_all_cos": 0.6218534111976624
+  },
+  {
+   "qid": "Rab4PQueSqg",
+   "label": "mayo-fess",
+   "family": "FESS",
+   "golds": [
+    "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+    "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis"
+   ],
+   "n_windows": 11,
+   "gold_clips_in_bank": 14,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.9090909090909091,
+   "window_r10": 1.0,
+   "window_r25": 1.0,
+   "rand_window_r10": 0.4636363636363636,
+   "mean_gold_cos": 0.5952969518574801,
+   "mean_all_cos": 0.5571504235267639
+  },
+  {
+   "qid": "Cw9MihcgjOE",
+   "label": "mayo-eustachian",
+   "family": "eustachian dilation",
+   "golds": [
+    "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction"
+   ],
+   "n_windows": 2,
+   "gold_clips_in_bank": 3,
+   "video_r5": 0.0,
+   "video_r10": 0.0,
+   "video_r25": 1.0,
+   "window_r5": 0.0,
+   "window_r10": 0.0,
+   "window_r25": 1.0,
+   "rand_window_r10": 0.14,
+   "mean_gold_cos": 0.6716156601905823,
+   "mean_all_cos": 0.5882672965526581
+  },
+  {
+   "qid": "77Wi5Z3FOGk",
+   "label": "mayo-tracheostomy",
+   "family": "tracheostomy",
+   "golds": [
+    "Tracheostomy"
+   ],
+   "n_windows": 4,
+   "gold_clips_in_bank": 3,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.25,
+   "window_r10": 0.75,
+   "window_r25": 0.75,
+   "rand_window_r10": 0.18,
+   "mean_gold_cos": 0.697642907500267,
+   "mean_all_cos": 0.6263297498226166
+  },
+  {
+   "qid": "7HJtR9KXLy0",
+   "label": "mayo-zenkers",
+   "family": "zenkers",
+   "golds": [
+    "Zenker_s_diverticulum_minimally_invasive_repair"
+   ],
+   "n_windows": 11,
+   "gold_clips_in_bank": 3,
+   "video_r5": 1.0,
+   "video_r10": 1.0,
+   "video_r25": 1.0,
+   "window_r5": 0.09090909090909091,
+   "window_r10": 0.18181818181818182,
+   "window_r25": 0.2727272727272727,
+   "rand_window_r10": 0.1290909090909091,
+   "mean_gold_cos": 0.533149394122037,
+   "mean_all_cos": 0.533270234411413
+  },
+  {
+   "qid": "W3qODdNbXDw",
+   "label": "mayo-bonebridge",
+   "family": "bonebridge",
+   "golds": [],
+   "n_windows": 10,
+   "gold_clips_in_bank": 0,
+   "top3_midwindow": [
+    [
+     "Microtia_atresia_ear_canal_reconstruction:clip9[576-640)",
+     0.7794
+    ],
+    [
+     "Microtia_atresia_ear_canal_reconstruction:clip8[512-576)",
+     0.7756
+    ],
+    [
+     "Tympanoplasty_-_Ear_drum_hole_repair:clip1[64-128)",
+     0.7541
+    ]
+   ]
   }
  ],
  "summary": {
-  "n_videos": 4,
-  "video_r5": 0.25,
-  "video_r10": 0.75,
-  "video_r25": 0.75,
-  "window_r10": 0.4583333333333333,
-  "rand_window_r10": 0.2375
+  "n_videos": 14,
+  "video_r5": 0.7142857142857143,
+  "video_r10": 0.8571428571428571,
+  "video_r25": 0.9285714285714286,
+  "window_r10": 0.5105307735742518,
+  "rand_window_r10": 0.2545604178430265
  }
 }
