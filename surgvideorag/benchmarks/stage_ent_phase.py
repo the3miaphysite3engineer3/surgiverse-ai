@@ -242,7 +242,7 @@ def stage_labels():
               f"{s['text'][:90]!r}")
 
 
-def stage_embed():
+def stage_embed(sampling="dense"):
     import torch
     segs = load_segments(keep_all=True)
     log(f"phase query segments (non-intro): {len(segs)}")
@@ -269,14 +269,30 @@ def stage_embed():
     MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1, 1)
     STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1, 1)
 
-    paths = {qid: (os.path.join(BEN, "ent_videos", "nLpb2TJWP6Y.mp4")
-                   if qid == "nLpb2TJWP6Y"
-                   else os.path.join(BEN, "ent_qvideos", f"{qid}.mp4"))
-             for qid in {s["qid"] for s in segs}}
+    def _vid_path(qid):
+        hd = os.path.join(BEN, "ent_qvideos_hd", f"{qid}.mp4")
+        if os.path.exists(hd):
+            return hd
+        return (os.path.join(BEN, "ent_videos", "nLpb2TJWP6Y.mp4")
+                if qid == "nLpb2TJWP6Y"
+                else os.path.join(BEN, "ent_qvideos", f"{qid}.mp4"))
+    hd_only = bool(os.environ.get("SURG_HD_ONLY"))
+    paths = {}
+    for qid in {s["qid"] for s in segs}:
+        hd = os.path.join(BEN, "ent_qvideos_hd", f"{qid}.mp4")
+        if hd_only:
+            if os.path.exists(hd):
+                paths[qid] = hd
+        else:
+            paths[qid] = _vid_path(qid)
+    segs = [s for s in segs if s["qid"] in paths]
+    QVIS = QVIS_NPZ.replace(".npz", f"_{sampling}.npz")
+    log(f"sampling mode: {sampling} | hd_only={hd_only} | "
+        f"{len(paths)} videos, {len(segs)} segments")
     caps = {qid: cv2.VideoCapture(p) for qid, p in paths.items()}
     emb, keys = {}, []
-    if os.path.exists(QVIS_NPZ):
-        d = np.load(QVIS_NPZ, allow_pickle=True)
+    if os.path.exists(QVIS):
+        d = np.load(QVIS, allow_pickle=True)
         keys = json.loads(str(d["keys"]))
         emb = json.loads(str(d["emb"]))
     # sequential decode per video (seek-per-frame was the bottleneck),
@@ -295,9 +311,14 @@ def stage_embed():
             if b > dur:
                 b = dur
                 a = max(0.0, b - (b - s["t0"]))
-            ts = [min(dur - 0.01, a + (b - a) * (i + 0.5) / N_FRAMES)
-                  for i in range(N_FRAMES)]
-            want[s["t0"]] = [min(nfr - 1, int(t * fps)) for t in ts]
+            if sampling == "fps1":
+                # 1 fps like the bank clips; repeat-pad to 64
+                ts = [a + i + 0.5 for i in range(min(N_FRAMES,
+                                                    max(1, int(b - a))))]
+            else:
+                ts = [min(dur - 0.01, a + (b - a) * (i + 0.5) / N_FRAMES)
+                      for i in range(N_FRAMES)]
+            want[s["t0"]] = sorted({min(nfr - 1, int(t * fps)) for t in ts})
         all_idx = sorted({i for v in want.values() for i in v})
         got = {}
         i_all = 0
@@ -324,6 +345,9 @@ def stage_embed():
             if not imgs:
                 log(f"  skip {qk}: no frames decoded")
                 continue
+            if sampling == "fps1":
+                while len(imgs) < N_FRAMES:  # repeat-pad like crossop
+                    imgs.append(imgs[-1])
             x = torch.from_numpy(np.stack([
                 np.asarray(im) for im in imgs
                 ])).permute(3, 0, 1, 2).unsqueeze(0).float() / 255.0
@@ -335,15 +359,15 @@ def stage_embed():
             emb[qk] = (v / (np.linalg.norm(v) + 1e-9)).tolist()
             keys.append(qk)
             if len(emb) % 40 == 0:  # checkpoint: JSON re-serialize is expensive
-                atomic_savez(QVIS_NPZ, keys=json.dumps(sorted(emb)),
+                atomic_savez(QVIS, keys=json.dumps(sorted(emb)),
                              emb=json.dumps(emb))
                 print(f"  [checkpoint {len(emb)}]", flush=True)
         got.clear()  # free this video's frames before decoding the next
     for cap in caps.values():
         cap.release()
-    atomic_savez(QVIS_NPZ, keys=json.dumps(sorted(emb)),
+    atomic_savez(QVIS, keys=json.dumps(sorted(emb)),
                  emb=json.dumps(emb))
-    log(f"visual query vectors: {len(emb)} -> {QVIS_NPZ}")
+    log(f"visual query vectors: {len(emb)} -> {QVIS}")
 
 
 def atomic_savez(path, **kw):
@@ -366,7 +390,7 @@ def ndcg_at_k(ranked, rel, k=10):
     return dcg / idcg if idcg else 0.0
 
 
-def stage_grade(label_mode="regex"):
+def stage_grade(label_mode="regex", sampling="dense"):
     segs = load_segments(keep_all=True)
     bank = json.load(open(BANK_CAP, encoding="utf-8"))
     ids = [r["clip_id"] for r in bank]
@@ -401,7 +425,10 @@ def stage_grade(label_mode="regex"):
     arms = {"text": {}, "visual": {}}
     # text arm matrix
     qtv = {k: v for k, v in zip(tkeys, qt["emb"])}
-    qv = np.load(QVIS_NPZ, allow_pickle=True)
+    QVIS = QVIS_NPZ.replace(".npz", f"_{sampling}.npz")
+    if not os.path.exists(QVIS):
+        QVIS = QVIS_NPZ  # legacy dense file
+    qv = np.load(QVIS, allow_pickle=True)
     qvv = {k: np.array(v, dtype=np.float32)
            for k, v in json.loads(str(qv["emb"])).items()}
 
@@ -500,12 +527,13 @@ if __name__ == "__main__":
     ap.add_argument("--stage", required=True,
                     choices=["labels", "llm_labels", "embed", "grade"])
     ap.add_argument("--labels", default="regex", choices=["regex", "llm"])
+    ap.add_argument("--sampling", default="dense", choices=["dense", "fps1"])
     a = ap.parse_args()
     if a.stage == "labels":
         stage_labels()
     elif a.stage == "llm_labels":
         stage_llm_labels()
     elif a.stage == "embed":
-        stage_embed()
+        stage_embed(a.sampling)
     else:
-        stage_grade(a.labels)
+        stage_grade(a.labels, a.sampling)
