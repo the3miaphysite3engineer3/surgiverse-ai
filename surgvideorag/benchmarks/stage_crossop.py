@@ -284,7 +284,7 @@ def stage_grade():
         sc = [(float(np.dot(qv, bemb[i])), i) for i in ids_r if i in bemb]
         sc.sort(key=lambda x: -x[0])
         rl = [i for _, i in sc]
-        smap = dict(sc)
+        smap = {i: s for s, i in sc}
 
         R = res["surgmotion"]
         R["r5p"][0] += any(rel.get(c, 0) >= 0.999 for c in rl[:5])
