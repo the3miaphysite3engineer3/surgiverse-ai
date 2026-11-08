@@ -146,6 +146,8 @@ create table if not exists validation_tasks (
   file_name         text,
   file_bytes        bigint,
   query_t_s         double precision,
+  clip_start_s      double precision,
+  clip_end_s        double precision,
   note              text,
   surgery_video_id  text,
   surgery_name      text,
