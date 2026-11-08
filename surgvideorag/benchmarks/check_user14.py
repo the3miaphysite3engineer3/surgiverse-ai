@@ -10,7 +10,7 @@ IDS = ["gGWCVLrIZBI", "idNu5ATeP6g", "tR8_p4GKX3o", "o0ERxv068-M",
 
 with YoutubeDL({"quiet": True, "no_warnings": True, "skip_download": True,
                 "noplaylist": True,
-                "cookiesfrombrowser": ("edge",)}) as ydl:
+                "cookiefile": r"C:\Users\HP DRAGONFLY\Downloads\SurgiVerse\cookies.txt"}) as ydl:
     for vid in IDS:
         try:
             info = ydl.extract_info(f"https://www.youtube.com/watch?v={vid}",
