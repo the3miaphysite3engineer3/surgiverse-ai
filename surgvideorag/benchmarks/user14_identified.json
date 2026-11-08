@@ -1,0 +1,19 @@
+{
+  "_comment": "User-provided candidate holdout videos, identified 2026-11-08. caps: yes=manual subs, auto=ASR captions, none=no captions. access: ok / cookies-required (YouTube age gate) / challenge-worked-no-captions.",
+  "videos": {
+    "gGWCVLrIZBI": {"title": "Eardrum Hole Repair Tympanoplasty | How it is done? | After Tympanoplasty", "channel": "CARE Hospitals", "access": "ok", "caps": "auto", "family": "tympanoplasty"},
+    "idNu5ATeP6g": {"title": "Stapedotomy Ear Surgery to Treat Otosclerosis", "channel": "Fauquier ENT", "access": "cookies-required", "caps": "unknown", "family": "stapedectomy/stapedotomy"},
+    "tR8_p4GKX3o": {"title": "Tonsillectomy (Tonsil Surgery)", "channel": "Fauquier ENT", "access": "ok", "caps": "yes", "family": "tonsillectomy"},
+    "o0ERxv068-M": {"title": "Watch a Tonsillectomy Operation", "channel": "Vik Veer - ENT Surgeon", "access": "cookies-required", "caps": "unknown", "family": "tonsillectomy"},
+    "2NLTARNN9e8": {"title": "Watch me do a Nose Operation (Septoplasty & Turbinate Reduction)", "channel": "Vik Veer - ENT Surgeon", "access": "cookies-required", "caps": "unknown", "family": "septoplasty+turbinate"},
+    "luDl5dLz1No": {"title": "Superficial parotidectomy", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "parotidectomy"},
+    "PFYvKY8xgUQ": {"title": "Adult Cochlear Implantation: Surgical Steps and Clinical Guidelines", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "cochlear implant"},
+    "D_UQS345C8w": {"title": "UCLA Endoscopic Pituitary Tumor Surgery", "channel": "UCLA Health", "access": "cookies-required", "caps": "unknown", "family": "pituitary"},
+    "Rab4PQueSqg": {"title": "Functional Endoscopic Sinus Surgery (FESS) for Chronic Rhinosinusitis", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "FESS"},
+    "W3qODdNbXDw": {"title": "BoneBridge BCI 602 Active Bone Conduction System Implantation", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "BAHA/bonebridge"},
+    "Cw9MihcgjOE": {"title": "Eustachian Tube Balloon Dilation", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "eustachian tube dilation"},
+    "77Wi5Z3FOGk": {"title": "Open Tracheostomy", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "tracheostomy"},
+    "7HJtR9KXLy0": {"title": "Open Repair of Zenker's Diverticulum", "channel": "Mayo Clinic", "access": "cookies-required", "caps": "unknown", "family": "zenkers"},
+    "5ZK-TubbmYo": {"title": "Myringotomy with Grommet Insertion", "channel": "NKPSIMS & RC AND LMH NAGPUR E-Resources", "access": "challenge-worked-no-captions", "caps": "none", "family": "myringotomy (3rd operator for the pilot)"}
+  }
+}
