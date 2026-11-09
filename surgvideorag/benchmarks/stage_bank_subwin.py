@@ -93,10 +93,10 @@ def stage_embed(sw=8.0):
     emb = {}
     keys = []
     if os.path.exists(out_npz):
-        d = np.load(out_npz, allow_pickle=True)
-        keys = json.loads(str(d["keys"]))
-        emb = {k: np.array(v, dtype=np.float32)
-               for k, v in zip(keys, d["embs"])}
+        with np.load(out_npz, allow_pickle=True) as d:
+            keys = json.loads(str(d["keys"]))
+            emb = {k: np.array(v, dtype=np.float32)
+                   for k, v in zip(keys, d["embs"])}
         log(f"resume: {len(emb)} sub-windows already embedded")
 
     sys.path.insert(0, os.path.join(str(os.path.abspath(
