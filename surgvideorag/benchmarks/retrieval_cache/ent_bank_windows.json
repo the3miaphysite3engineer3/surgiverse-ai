@@ -1,0 +1,1577 @@
+[
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip0[0-64)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip1[64-128)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip10[640-704)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 640,
+  "end_s": 704,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip11[704-768)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 704,
+  "end_s": 768,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip12[768-778)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 768,
+  "end_s": 778.594483333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip2[128-192)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip3[192-256)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip4[256-320)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip5[320-384)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip6[384-448)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip7[448-512)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip8[512-576)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 512,
+  "end_s": 576,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach:clip9[576-640)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Retrosigmoid_approach",
+  "start_s": 576,
+  "end_s": 640,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip0[0-64)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip1[64-128)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip10[640-704)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 640,
+  "end_s": 704,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip11[704-761)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 704,
+  "end_s": 761.927833333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip2[128-192)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip3[192-256)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip4[256-320)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip5[320-384)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip6[384-448)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip7[448-512)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip8[512-576)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 512,
+  "end_s": 576,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach:clip9[576-640)",
+  "video_id": "Acoustic_neuroma_vestibular_schwannoma_surgery_-_Translabyrinthine_approach",
+  "start_s": 576,
+  "end_s": 640,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Adenoidectomy:clip0[0-64)",
+  "video_id": "Adenoidectomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Adenoidectomy:clip1[64-128)",
+  "video_id": "Adenoidectomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Adenoidectomy:clip2[128-154)",
+  "video_id": "Adenoidectomy",
+  "start_s": 128,
+  "end_s": 154.5544,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip0[0-64)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip1[64-128)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip2[128-192)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip3[192-256)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip4[256-320)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip5[320-384)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Anterolateral_thigh_ALT_free_flap_harvest:clip6[384-448)",
+  "video_id": "Anterolateral_thigh_ALT_free_flap_harvest",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect:clip0[0-64)",
+  "video_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect:clip1[64-128)",
+  "video_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect:clip2[128-192)",
+  "video_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect:clip3[192-256)",
+  "video_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect:clip4[256-293)",
+  "video_id": "Bone_anchored_hearing_aid_-_Cochlear_BAHA_Connect",
+  "start_s": 256,
+  "end_s": 293.209583333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Branchial_cleft_cyst_removal:clip0[0-64)",
+  "video_id": "Branchial_cleft_cyst_removal",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Branchial_cleft_cyst_removal:clip1[64-128)",
+  "video_id": "Branchial_cleft_cyst_removal",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Branchial_cleft_cyst_removal:clip2[128-192)",
+  "video_id": "Branchial_cleft_cyst_removal",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Branchial_cleft_cyst_removal:clip3[192-256)",
+  "video_id": "Branchial_cleft_cyst_removal",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Branchial_cleft_cyst_removal:clip4[256-311)",
+  "video_id": "Branchial_cleft_cyst_removal",
+  "start_s": 256,
+  "end_s": 311.144166666667,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip0[0-64)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip1[64-128)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip2[128-192)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip3[192-256)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip4[256-320)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip5[320-384)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Cochlear_implant_surgery:clip6[384-392)",
+  "video_id": "Cochlear_implant_surgery",
+  "start_s": 384,
+  "end_s": 392.809083333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft:clip0[0-64)",
+  "video_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft:clip1[64-128)",
+  "video_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft:clip2[128-192)",
+  "video_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft:clip3[192-256)",
+  "video_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft:clip4[256-314)",
+  "video_id": "Ear_drum_repair_tympanoplasty_with_lateral_graft",
+  "start_s": 256,
+  "end_s": 314.731083333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_tube_placement_myringotomy:clip0[0-64)",
+  "video_id": "Ear_tube_placement_myringotomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_tube_placement_myringotomy:clip1[64-128)",
+  "video_id": "Ear_tube_placement_myringotomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Ear_tube_placement_myringotomy:clip2[128-175)",
+  "video_id": "Ear_tube_placement_myringotomy",
+  "start_s": 128,
+  "end_s": 175.6755,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal:clip0[0-64)",
+  "video_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal:clip1[64-128)",
+  "video_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal:clip2[128-192)",
+  "video_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal:clip3[192-256)",
+  "video_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal:clip4[256-320)",
+  "video_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal:clip5[320-350)",
+  "video_id": "Endoscopic_ear_surgery_-_facial_nerve_hemangioma_removal",
+  "start_s": 320,
+  "end_s": 350.683666666667,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip0[0-64)",
+  "video_id": "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip1[64-128)",
+  "video_id": "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma:clip2[128-189)",
+  "video_id": "Endoscopic_ear_surgery_-_glomus_tympanicum_tympanic_paraganglioma",
+  "start_s": 128,
+  "end_s": 189.93975,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip0[0-64)",
+  "video_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip1[64-128)",
+  "video_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip2[128-192)",
+  "video_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip3[192-256)",
+  "video_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip4[256-320)",
+  "video_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach:clip5[320-349)",
+  "video_id": "Endoscopic_pituitary_surgery_-_transsphenoidal_approach",
+  "start_s": 320,
+  "end_s": 349.140458333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction:clip0[0-64)",
+  "video_id": "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction:clip1[64-128)",
+  "video_id": "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction:clip2[128-177)",
+  "video_id": "Eustachian_tube_balloon_dilation_for_eustachian_tube_dysfunction",
+  "start_s": 128,
+  "end_s": 177.6775,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip0[0-64)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip1[64-128)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip2[128-192)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip3[192-256)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip4[256-320)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip5[320-384)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip6[384-448)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis:clip7[448-460)",
+  "video_id": "Full_Functional_Endoscopic_Sinus_Surgery_FESS_for_sinusitis",
+  "start_s": 448,
+  "end_s": 460.126333333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis:clip0[0-64)",
+  "video_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis:clip1[64-128)",
+  "video_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis:clip2[128-192)",
+  "video_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis:clip3[192-256)",
+  "video_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis:clip4[256-320)",
+  "video_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis:clip5[320-379)",
+  "video_id": "Functional_Endoscopic_Sinus_Surgery_FESS_for_Sinusitis",
+  "start_s": 320,
+  "end_s": 379.12875,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_endolymphatic_sac_decompression:clip0[0-64)",
+  "video_id": "Meniere_s_disease_-_endolymphatic_sac_decompression",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_endolymphatic_sac_decompression:clip1[64-128)",
+  "video_id": "Meniere_s_disease_-_endolymphatic_sac_decompression",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_endolymphatic_sac_decompression:clip2[128-192)",
+  "video_id": "Meniere_s_disease_-_endolymphatic_sac_decompression",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_endolymphatic_sac_decompression:clip3[192-224)",
+  "video_id": "Meniere_s_disease_-_endolymphatic_sac_decompression",
+  "start_s": 192,
+  "end_s": 224.47425,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip0[0-64)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip1[64-128)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip2[128-192)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip3[192-256)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip4[256-320)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip5[320-384)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Meniere_s_disease_-_Labyrinthectomy:clip6[384-411)",
+  "video_id": "Meniere_s_disease_-_Labyrinthectomy",
+  "start_s": 384,
+  "end_s": 411.244166666667,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip0[0-64)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip1[64-128)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip10[640-666)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 640,
+  "end_s": 666.9663,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip2[128-192)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip3[192-256)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip4[256-320)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip5[320-384)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip6[384-448)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip7[448-512)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip8[512-576)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 512,
+  "end_s": 576,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Microtia_atresia_ear_canal_reconstruction:clip9[576-640)",
+  "video_id": "Microtia_atresia_ear_canal_reconstruction",
+  "start_s": 576,
+  "end_s": 640,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Obstructive_sleep_apnea_surgery_-_inspire_therapy_surgical_implant:clip0[0-64)",
+  "video_id": "Obstructive_sleep_apnea_surgery_-_inspire_therapy_surgical_implant",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Obstructive_sleep_apnea_surgery_-_inspire_therapy_surgical_implant:clip1[64-128)",
+  "video_id": "Obstructive_sleep_apnea_surgery_-_inspire_therapy_surgical_implant",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Obstructive_sleep_apnea_surgery_-_inspire_therapy_surgical_implant:clip2[128-192)",
+  "video_id": "Obstructive_sleep_apnea_surgery_-_inspire_therapy_surgical_implant",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip0[0-64)",
+  "video_id": "Parotidectomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip1[64-128)",
+  "video_id": "Parotidectomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip2[128-192)",
+  "video_id": "Parotidectomy",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip3[192-256)",
+  "video_id": "Parotidectomy",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip4[256-320)",
+  "video_id": "Parotidectomy",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip5[320-384)",
+  "video_id": "Parotidectomy",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip6[384-448)",
+  "video_id": "Parotidectomy",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip7[448-512)",
+  "video_id": "Parotidectomy",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Parotidectomy:clip8[512-551)",
+  "video_id": "Parotidectomy",
+  "start_s": 512,
+  "end_s": 551.342458333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip0[0-64)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip1[64-128)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip2[128-192)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip3[192-256)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip4[256-320)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip5[320-384)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip6[384-448)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Radial_forearm_free_flap_RFFF_harvest:clip7[448-509)",
+  "video_id": "Radial_forearm_free_flap_RFFF_harvest",
+  "start_s": 448,
+  "end_s": 509.550708333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Revision_Stapedectomy_for_otosclerosis:clip0[0-64)",
+  "video_id": "Revision_Stapedectomy_for_otosclerosis",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Revision_Stapedectomy_for_otosclerosis:clip1[64-128)",
+  "video_id": "Revision_Stapedectomy_for_otosclerosis",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Revision_Stapedectomy_for_otosclerosis:clip2[128-192)",
+  "video_id": "Revision_Stapedectomy_for_otosclerosis",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Revision_Stapedectomy_for_otosclerosis:clip3[192-209)",
+  "video_id": "Revision_Stapedectomy_for_otosclerosis",
+  "start_s": 192,
+  "end_s": 209.7095,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip0[0-64)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip1[64-128)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip2[128-192)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip3[192-256)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip4[256-320)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip5[320-384)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip6[384-448)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip7[448-512)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Scapular_tip_free_flap_harvest:clip8[512-566)",
+  "video_id": "Scapular_tip_free_flap_harvest",
+  "start_s": 512,
+  "end_s": 566.399166666667,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip0[0-64)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip1[64-128)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip2[128-192)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip3[192-256)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip4[256-320)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip5[320-384)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip6[384-448)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip7[448-512)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Septoplasty_turbinate_reduction_surgery:clip8[512-565)",
+  "video_id": "Septoplasty_turbinate_reduction_surgery",
+  "start_s": 512,
+  "end_s": 565.398166666667,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal:clip0[0-64)",
+  "video_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal:clip1[64-128)",
+  "video_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal:clip2[128-192)",
+  "video_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal:clip3[192-256)",
+  "video_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal:clip4[256-288)",
+  "video_id": "Sinus_fungus_ball_sphenoid_mycetoma_removal",
+  "start_s": 256,
+  "end_s": 288.329708333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Stapedectomy_for_otosclerosis:clip0[0-64)",
+  "video_id": "Stapedectomy_for_otosclerosis",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Stapedectomy_for_otosclerosis:clip1[64-128)",
+  "video_id": "Stapedectomy_for_otosclerosis",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Stapedectomy_for_otosclerosis:clip2[128-192)",
+  "video_id": "Stapedectomy_for_otosclerosis",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Stapedectomy_for_otosclerosis:clip3[192-256)",
+  "video_id": "Stapedectomy_for_otosclerosis",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Stapedectomy_for_otosclerosis:clip4[256-278)",
+  "video_id": "Stapedectomy_for_otosclerosis",
+  "start_s": 256,
+  "end_s": 278.945333333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip0[0-64)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip1[64-128)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip2[128-192)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip3[192-256)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip4[256-320)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip5[320-384)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip6[384-448)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Submandibular_gland_excision:clip7[448-467)",
+  "video_id": "Submandibular_gland_excision",
+  "start_s": 448,
+  "end_s": 467.133333333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip0[0-64)",
+  "video_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip1[64-128)",
+  "video_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip2[128-192)",
+  "video_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing:clip3[192-256)",
+  "video_id": "Supraglottoplasty_and_bronchoscopy_for_noisy_breathing",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3:clip0[0-64)",
+  "video_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3:clip1[64-128)",
+  "video_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3:clip2[128-192)",
+  "video_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3:clip3[192-239)",
+  "video_id": "Surgery_for_chronic_rhinitis_runny_nose_-_SP3",
+  "start_s": 192,
+  "end_s": 239.48925,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip0[0-64)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip1[64-128)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip2[128-192)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip3[192-256)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip4[256-320)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip5[320-384)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty:clip6[384-398)",
+  "video_id": "Thyroid_cartilage_reduction_Adam_s_apple_reduction_tracheal_shave_chondrolaryngoplasty",
+  "start_s": 384,
+  "end_s": 398.731666666667,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip0[0-64)",
+  "video_id": "Thyroidectomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip1[64-128)",
+  "video_id": "Thyroidectomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip10[640-685)",
+  "video_id": "Thyroidectomy",
+  "start_s": 640,
+  "end_s": 685.309625,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip2[128-192)",
+  "video_id": "Thyroidectomy",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip3[192-256)",
+  "video_id": "Thyroidectomy",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip4[256-320)",
+  "video_id": "Thyroidectomy",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip5[320-384)",
+  "video_id": "Thyroidectomy",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip6[384-448)",
+  "video_id": "Thyroidectomy",
+  "start_s": 384,
+  "end_s": 448,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip7[448-512)",
+  "video_id": "Thyroidectomy",
+  "start_s": 448,
+  "end_s": 512,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip8[512-576)",
+  "video_id": "Thyroidectomy",
+  "start_s": 512,
+  "end_s": 576,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Thyroidectomy:clip9[576-640)",
+  "video_id": "Thyroidectomy",
+  "start_s": 576,
+  "end_s": 640,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tonsillectomy:clip0[0-64)",
+  "video_id": "Tonsillectomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tonsillectomy:clip1[64-128)",
+  "video_id": "Tonsillectomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tonsillectomy:clip2[128-192)",
+  "video_id": "Tonsillectomy",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tongue_and_throat_cancer:clip0[0-64)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tongue_and_throat_cancer",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tongue_and_throat_cancer:clip1[64-128)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tongue_and_throat_cancer",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tongue_and_throat_cancer:clip2[128-186)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tongue_and_throat_cancer",
+  "start_s": 128,
+  "end_s": 186.853333333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer:clip0[0-64)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer:clip1[64-128)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer:clip2[128-192)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer:clip3[192-256)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer:clip4[256-320)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer:clip5[320-381)",
+  "video_id": "TORS_Robotic_resection_of_HPV-related_tonsil_and_throat_cancer",
+  "start_s": 320,
+  "end_s": 381.381,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tracheostomy:clip0[0-64)",
+  "video_id": "Tracheostomy",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tracheostomy:clip1[64-128)",
+  "video_id": "Tracheostomy",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tracheostomy:clip2[128-183)",
+  "video_id": "Tracheostomy",
+  "start_s": 128,
+  "end_s": 183.975458333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip0[0-64)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip1[64-128)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip2[128-192)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 128,
+  "end_s": 192,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip3[192-256)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 192,
+  "end_s": 256,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip4[256-320)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 256,
+  "end_s": 320,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip5[320-384)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 320,
+  "end_s": 384,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Tympanoplasty_-_Ear_drum_hole_repair:clip6[384-414)",
+  "video_id": "Tympanoplasty_-_Ear_drum_hole_repair",
+  "start_s": 384,
+  "end_s": 414.205458333333,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Zenker_s_diverticulum_minimally_invasive_repair:clip0[0-64)",
+  "video_id": "Zenker_s_diverticulum_minimally_invasive_repair",
+  "start_s": 0,
+  "end_s": 64,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Zenker_s_diverticulum_minimally_invasive_repair:clip1[64-128)",
+  "video_id": "Zenker_s_diverticulum_minimally_invasive_repair",
+  "start_s": 64,
+  "end_s": 128,
+  "corpus": "ent-youtube"
+ },
+ {
+  "clip_id": "Zenker_s_diverticulum_minimally_invasive_repair:clip2[128-164)",
+  "video_id": "Zenker_s_diverticulum_minimally_invasive_repair",
+  "start_s": 128,
+  "end_s": 164.831333333333,
+  "corpus": "ent-youtube"
+ }
+]
