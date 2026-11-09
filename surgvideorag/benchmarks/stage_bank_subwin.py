@@ -121,11 +121,8 @@ def stage_embed(sw=8.0):
     missing = [s for s in byslug if s not in local]
     if missing:
         log(f"NO LOCAL VIDEO for {len(missing)} slugs: {missing[:4]}...")
-
-    ntotal = sum(len(subwindows(r["start_s"], r["end_s"], sw))
-                 for rs in local.values() for r in rs)
-    ndone0 = len(emb)
-    ndone = 0
+    log(f"todo: {sum(len(subwindows(r['start_s'], r['end_s'], sw)) for rs in local.values() for r in rs)} windows, {len(emb)} already done")
+    ndone_base = len(emb)
     t0 = time.time()
     for slug in sorted(local):
         rs = local[slug]
@@ -185,23 +182,42 @@ def stage_embed(sw=8.0):
             v = o.mean(axis=1)[0]
             emb[k] = (v / (np.linalg.norm(v) + 1e-9)).astype(np.float32)
             keys.append(k)
-            ndone += 1
-            if ndone % 40 == 0:
+            if len(emb) % 40 == 0:
                 el = time.time() - t0
-                log(f"  [{ndone0 + ndone}/{ntotal}] {el:.0f}s "
-                    f"(eta {el / ndone * (ntotal - ndone0):.0f}s)")
+                log(f"  [{len(emb)}/{ndone_base + len(emb)}+more] {el:.0f}s")
                 flush_npz(out_npz, keys, emb)
         cap.release()
         got.clear()
         flush_npz(out_npz, keys, emb)
+    flush_final(out_npz, keys, emb)
     log(f"bank sub-windows embedded: {len(emb)} -> {out_npz}")
 
 
 def flush_npz(out_npz, keys, emb):
     if not keys:
         return
-    atomic_savez(out_npz, keys=json.dumps(keys),
-                 embs=np.stack([emb[k] for k in keys]).astype(np.float32))
+    try:
+        atomic_savez(out_npz, keys=json.dumps(keys),
+                     embs=np.stack([emb[k] for k in keys])
+                     .astype(np.float32))
+    except PermissionError as ex:
+        # an external scanner holding the file; data stays in memory,
+        # the next checkpoint (40 windows later) retries
+        log(f"  [flush blocked: {ex}]")
+
+
+def flush_final(out_npz, keys, emb, hard=10):
+    import time as _t
+    for i in range(hard):
+        try:
+            atomic_savez(out_npz, keys=json.dumps(keys),
+                         embs=np.stack([emb[k] for k in keys])
+                         .astype(np.float32))
+            return
+        except PermissionError:
+            log(f"  final flush blocked, attempt {i + 1}/{hard}, waiting...")
+            _t.sleep(10)
+    raise PermissionError(f"final flush of {out_npz} failed")
 
 
 # ------------------------------------------------------------------ grade
