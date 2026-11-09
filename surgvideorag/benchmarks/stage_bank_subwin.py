@@ -44,6 +44,7 @@ def log(m):
 
 def atomic_savez(path, **kw):
     import io
+    import time
     import zipfile
     tmp = path + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
@@ -52,7 +53,13 @@ def atomic_savez(path, **kw):
             np.lib.format.write_array(buf, np.asanyarray(val),
                                       allow_pickle=True)
             z.writestr(name + ".npy", buf.getvalue())
-    os.replace(tmp, path)
+    for attempt in range(6):  # readers (np.load) can hold the target open
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(2 + attempt)
+    raise PermissionError(f"could not replace {path} after retries")
 
 
 def sw_of(clip_id, a):
@@ -233,8 +240,9 @@ def rand_metrics(rng, all_clips, rel, n=200):
     return rr5 / n, rr10 / n, rnd / n
 
 
-def q_rows(segs, qemb, score_fn):
-    """score_fn(qv) -> {clip_id: float}. Relevance = same procedure family."""
+def q_rows(segs, qemb, score_fn, labels):
+    """score_fn(qv) -> {clip_id: float}.
+    Gold = same procedure family AND shared phase (LLM labels, frozen)."""
     rng = random.Random(SEED)
     rows = []
     for s in segs:
@@ -245,7 +253,10 @@ def q_rows(segs, qemb, score_fn):
         qv = qv / (np.linalg.norm(qv) + 1e-9)
         sc = score_fn(qv)
         clips = sorted(sc)
-        rel = {c: 1.0 for c in clips if c.split(":")[0] in s["families"]}
+        qs = set(s["phases"])
+        rel = {c: 1.0 for c in clips
+               if c.split(":")[0] in s["families"] and
+               (set(labels.get(c, [])) & qs)}
         if not rel:
             continue
         order = sorted(clips, key=lambda c: -sc[c])
@@ -286,7 +297,7 @@ def grade_subwin(sw):
         return best
 
     segs, qemb = phase_qs()
-    rows = q_rows(segs, qemb, score_fn)
+    rows = q_rows(segs, qemb, score_fn, labels())
     log(f"subwin sw={sw}: {len(skeys)} windows over {len(comb)} clips, "
         f"{len(rows)} scored queries")
     return rows
