@@ -1,0 +1,258 @@
+{
+  "conditions": {
+    "full": {
+      "n": 385,
+      "accuracy": 74.98,
+      "accuracy_ci_95": [
+        69.98,
+        79.65
+      ],
+      "pooled_majority_accuracy": 76.36,
+      "per_repeat_accuracy": {
+        "11": 75.58,
+        "22": 76.36,
+        "33": 72.99
+      },
+      "repeat_spread_pp": 3.37,
+      "repeat_agreement_pct": 90.13,
+      "macro_phase_recall": 80.47,
+      "per_phase_recall": {
+        "Preparation": 94.74,
+        "CalotTriangleDissection": 66.67,
+        "ClippingCutting": 88.89,
+        "GallbladderDissection": 78.11,
+        "GallbladderPackaging": 88.24,
+        "CleaningCoagulation": 68.89,
+        "GallbladderRetraction": 77.78
+      }
+    },
+    "image_only": {
+      "n": 385,
+      "accuracy": 46.49,
+      "accuracy_ci_95": [
+        41.42,
+        51.39
+      ],
+      "pooled_majority_accuracy": 45.71,
+      "per_repeat_accuracy": {
+        "11": 47.27,
+        "22": 45.71,
+        "33": 46.49
+      },
+      "repeat_spread_pp": 1.56,
+      "repeat_agreement_pct": 53.77,
+      "macro_phase_recall": 44.96,
+      "per_phase_recall": {
+        "Preparation": 70.18,
+        "CalotTriangleDissection": 44.3,
+        "ClippingCutting": 64.2,
+        "GallbladderDissection": 49.0,
+        "GallbladderPackaging": 66.67,
+        "CleaningCoagulation": 16.67,
+        "GallbladderRetraction": 3.7
+      }
+    },
+    "labels_only": {
+      "n": 385,
+      "accuracy": 76.19,
+      "accuracy_ci_95": [
+        70.66,
+        81.32
+      ],
+      "pooled_majority_accuracy": 77.92,
+      "per_repeat_accuracy": {
+        "11": 77.4,
+        "22": 75.84,
+        "33": 75.32
+      },
+      "repeat_spread_pp": 2.08,
+      "repeat_agreement_pct": 91.69,
+      "macro_phase_recall": 83.05,
+      "per_phase_recall": {
+        "Preparation": 94.74,
+        "CalotTriangleDissection": 67.56,
+        "ClippingCutting": 88.89,
+        "GallbladderDissection": 78.36,
+        "GallbladderPackaging": 92.16,
+        "CleaningCoagulation": 74.44,
+        "GallbladderRetraction": 85.19
+      }
+    },
+    "query_only": {
+      "n": 385,
+      "accuracy": 48.83,
+      "accuracy_ci_95": [
+        41.77,
+        55.38
+      ],
+      "pooled_majority_accuracy": 52.21,
+      "per_repeat_accuracy": {
+        "11": 51.69,
+        "22": 47.79,
+        "33": 47.01
+      },
+      "repeat_spread_pp": 4.68,
+      "repeat_agreement_pct": 63.12,
+      "macro_phase_recall": 45.95,
+      "per_phase_recall": {
+        "Preparation": 59.65,
+        "CalotTriangleDissection": 51.45,
+        "ClippingCutting": 69.14,
+        "GallbladderDissection": 48.76,
+        "GallbladderPackaging": 54.9,
+        "CleaningCoagulation": 15.56,
+        "GallbladderRetraction": 22.22
+      }
+    }
+  },
+  "paired_vs_full": {
+    "image_only": {
+      "delta_pp": 28.48,
+      "ci_95_pp": [
+        24.0,
+        32.94
+      ],
+      "full_wins": 394,
+      "full_losses": 65,
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    },
+    "labels_only": {
+      "delta_pp": -1.21,
+      "ci_95_pp": [
+        -3.87,
+        1.36
+      ],
+      "full_wins": 42,
+      "full_losses": 56,
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    },
+    "query_only": {
+      "delta_pp": 26.15,
+      "ci_95_pp": [
+        20.7,
+        32.01
+      ],
+      "full_wins": 386,
+      "full_losses": 84,
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    }
+  },
+  "paired_vs_top1": {
+    "full": {
+      "delta_pp": -4.76,
+      "ci_95_pp": [
+        -7.09,
+        -2.41
+      ],
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    },
+    "image_only": {
+      "delta_pp": -33.25,
+      "ci_95_pp": [
+        -38.29,
+        -28.26
+      ],
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    },
+    "labels_only": {
+      "delta_pp": -3.55,
+      "ci_95_pp": [
+        -6.22,
+        -1.15
+      ],
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    },
+    "query_only": {
+      "delta_pp": -30.91,
+      "ci_95_pp": [
+        -37.11,
+        -25.11
+      ],
+      "repeats_paired": [
+        11,
+        22,
+        33
+      ]
+    }
+  },
+  "gates": {
+    "G1_evidence_adds_information": {
+      "definition": "full - query_only > 0 and CI lower bound > 0",
+      "delta_pp": 26.15,
+      "ci_95_pp": [
+        20.7,
+        32.01
+      ],
+      "pass": true
+    },
+    "G2_full_equivalent_to_image_only": {
+      "definition": "|full - image_only| < margin and CI inside the margin",
+      "delta_pp": 28.48,
+      "ci_95_pp": [
+        24.0,
+        32.94
+      ],
+      "margin_pp": 2.0,
+      "pass": false
+    }
+  },
+  "protocol": "d2a38ca75d2a7a05e007eaee85d05f3366542053a7608ea656fc83920933e56e",
+  "manifest": {
+    "model": "gpt-6-luna",
+    "reviewer_cli": "codex-cli 0.167.0-alpha.4.1",
+    "decoding": {
+      "reasoning_effort": "low",
+      "temperature": "Codex CLI default (not configurable)",
+      "response_format": "JSON Schema constrained"
+    },
+    "effort": "low",
+    "batch": 20,
+    "repeats": [
+      11,
+      22,
+      33
+    ],
+    "n_queries": 385,
+    "coverage": {
+      "population": 1515,
+      "included": 385,
+      "excluded_queries": 15,
+      "missing_query_stills": 15,
+      "missing_reference_stills": 4
+    },
+    "frames_dir": "results/paper-benchmark/review-ablation/frames",
+    "frame_convention_offset_s": 1
+  },
+  "top1_retrieval": {
+    "accuracy": 79.74,
+    "accuracy_ci_95": [
+      75.07,
+      84.31
+    ],
+    "macro_phase_recall": 84.67
+  }
+}

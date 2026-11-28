@@ -1,0 +1,246 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{balance}
+\begin{document}
+\title{SurgiVideoRAG: Retrieving Surgical Workflow Phases on Cholec80 and M2CAI16-Workflow}
+\author{\IEEEauthorblockN{Kirolos Sedra\IEEEauthorrefmark{1}, George Tawadrous\IEEEauthorrefmark{2},\\ Nesma Mohamed Ibrahim Rezk\IEEEauthorrefmark{3}, Tamer Mohamed Elnady\IEEEauthorrefmark{4}, and Anas Askoura\IEEEauthorrefmark{5}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Department of Electrical and Computer Engineering, Wireless Sensors and Devices Lab,\\ University of Waterloo, Waterloo, Canada}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}Department of Electrical and Computer Engineering, DSDC VR Lab, Ain Shams University, Egypt}
+\IEEEauthorblockA{\IEEEauthorrefmark{3}Department of Computer and Systems Engineering, Ain Shams University, Egypt}
+\IEEEauthorblockA{\IEEEauthorrefmark{4}Department of Design and Production Engineering, Ain Shams University, Egypt}
+\IEEEauthorblockA{\IEEEauthorrefmark{5}Ain Shams University, Egypt}}
+\maketitle
+\begin{abstract}
+A surgical video retrieval system can present an earlier operation as evidence for the phase of a query clip. We evaluate how reliably the first retrieved clip shares the query phase and whether reviewing the retrieved evidence improves the phase decision. On 1,515 window centers from 40 held-out Cholec80 operations, adding a supervised phase score to cosine similarity increased DINOv3 top-1 phase agreement from 62.4\% to 81.7\%, while the fraction of queries with a matching phase among five references fell from 92.1\% to 85.1\%. Adapted VideoPrism and SurgMotion achieved 71.0\% and 63.1\% top-1 agreement. On 92 timestamped M2CAI16 phase items from 25 training operations, a separate video-grouped nested evaluation raised DINOv3 retrieval accuracy from 59.8\% to 79.3\%. A multimodal reviewer given the adapted references achieved 62.0\% on those items. Extending the same frozen encoders to question answering, a frozen-feature classification ensemble reaches 92.4\% on those M2CAI16 items under leave-one-video-out validation, and on 7,252 held-out SSG-VQA questions a grounded fusion of box-pooled frozen DINOv3 heads lifts exact match from 64.7\% to 69.8\% over the base ensemble, with ground-truth scene-graph localization at inference bounding its deployable form. A frozen four-condition review ablation on 385 sampled held-out queries found 76.2\% accuracy with query plus reference labels and 46.5\% with query plus reference images, versus 79.7\% for top-1 retrieval. Across these protocols, phase supervision improved the first retrieved reference, while visible reference labels, rather than reference pixels, accounted for most of the review gain.\end{abstract}
+\begin{IEEEkeywords} surgical video, retrieval-augmented generation, Cholec80, phase recognition, foundation models, visual retrieval.\end{IEEEkeywords}
+
+\section{Introduction}
+Surgical video archives contain examples of instruments, anatomy, and procedural stages that could help clinicians and trainees navigate recorded operations. Phase recognition is a common proxy for understanding surgical workflow, and Cholec80 provides annotated laparoscopic cholecystectomy videos for studying this problem \cite{twinanda}. A retrieval system can surface similar video moments together with their labels, providing inspectable context for a subsequent image-and-language review. Retrieval-augmented generation (RAG) generally combines external evidence with a generative model \cite{lewis}, but retrieving a visually similar moment does not ensure that its phase or clinical meaning matches the query.
+
+We study the retrieval component of SurgiVideoRAG using three frozen visual encoders: DINOv3 \cite{dinov3}, VideoPrism \cite{videoprism}, and SurgMotion \cite{surgmotion}. Cholec80 provides a systematic grid of query clips from held-out operations. M2CAI16-Workflow provides a second collection with timestamped phase questions from MedStreamBench \cite{medstreambench}.
+
+We ask how supervision changes the first retrieved phase and the coverage of the first five references, and whether an image-assisted reviewer can use those references to improve the final decision.
+
+\section{Related Work}
+EndoNet established Cholec80 as a benchmark for laparoscopic workflow analysis \cite{twinanda}. A phase classifier assigns a workflow label directly. Our retrieval evaluation instead requires a labeled moment from another operation, allowing both the returned clip and its phase to be inspected. The comparison includes a general image encoder, a general video encoder, and a video encoder pretrained for surgery \cite{dinov3,videoprism,surgmotion}.
+
+\section{Methods}
+\subsection{Data and Clip Construction}
+We use the public \texttt{ganumatta/cholec80} one-frame-per-second community re-upload and associated phase annotations. Cholec80 contains laparoscopic cholecystectomy videos and seven workflow phases \cite{twinanda}. Videos 1--40 form the training and retrieval bank; videos 41--80 form the held-out test split. Non-overlapping 64-s windows have centers at 32 s and then every 64 s while a complete window remains. This yields 1,329 bank windows and 1,515 test windows across 40 test videos. The phase at the window center is the target. These 1,515 queries cover the defined window grid, not every frame or second of the held-out videos.
+
+Four-second and 64-second contexts, full-frame views, and motion-derived crops were considered using training videos. Sixteen frames sampled from the common one-frame-per-second source were resized to 256 $\times$ 256 RGB for the DINOv3 and SurgMotion encoders. VideoPrism used eight frames selected from the same sixteen-frame sequence and resized to 288 $\times$ 288 for its input. Thus, cases and source moments are matched, but model inputs are not identical in frame count or resolution. The frozen selection chose the 64-second context and motion crop.
+
+\subsection{Retrieval and Training-Only Selection}
+For normalized query embedding $q$ and bank embedding $b_i$ with bank phase $y_i$, raw ranking uses cosine similarity $q^\top b_i$. The selected method adds the output of a class-balanced ridge model $h$ fitted on bank-video features:
+\begin{equation}
+ s(q,b_i)=q^{\top}b_i+\lambda h_{y_i}(q).
+\end{equation}
+Here $h_{y_i}(q)$ is the score for the bank item's known phase and $\lambda=0.1$ for the selected configurations. The ridge term uses labeled training data, so selected results are supervised and are not a pure cosine search. Video-grouped five-fold selection within videos 1--40 selected a common context and crop, followed by per-encoder pooling and ranking parameters. Pooling was DINOv3 class token, VideoPrism mean, and SurgMotion max. The selected ridge regularization was 0.01, 0.01, and 0.1, respectively. The model was then refitted on videos 1--40 and evaluated on the held-out videos.
+
+Top-1 phase agreement is the fraction of test windows for which the phase of the highest-ranked bank item equals the query phase. Top-5 phase hit rate is the fraction with at least one matching phase among five results; neither metric measures whether a retrieved clip is a clinically appropriate match. Macro recall is the unweighted mean of per-phase recalls. Confidence intervals for retrieval accuracy and paired differences use bootstrap resampling by video, preserving within-video dependence.
+
+\subsection{Exploratory Image-Assisted Review}
+To examine whether a reviewer could use retrieved visual context, each query group displayed one query still, five reference stills selected by the evaluated encoder, and the corresponding training reference phase labels. Reviews used the same 1,515 held-out query IDs but were performed in separate reviewer sessions and batches. A reviewer predicted one of the seven phases. Predictions were saved before held-out labels were joined. The DINOv3 and VideoPrism reviews were exploratory and assembled across successive sessions. The dense SurgMotion review used its dense per-second bank and was completed in four batches; an invalid provisional batch seeded from retrieved-label majority was quarantined and excluded, and the final predictions were checked against the label-free review index before scoring. The process is retrieval-informed: retrieved labels are visible to the reviewer. It is not a blinded visual-only classifier or a version-locked evaluation of an integrated automated RAG service. These outputs measure categorical phase agreement, not unrestricted answer quality, grounding, or clinical usefulness.
+
+The review-frame staging notebook selects source frame number $t+1$ for a nominal center $t$, while the retrieval audit uses frame number $t$ for second $t$. A sensitivity audit against the official per-frame annotations (Table context: 13 test and 11 bank windows, 0.86\%/0.83\%, have a boundary within one second of the center; worst-case top-1 impact 0.33 percentage points across all six configurations) bounds the effect of this one-second offset; the retrieval numbers are unchanged to within 0.33 points under either mapping. During the VideoPrism review, an image-to-ID pairing error was identified in one partial batch; those predictions were excluded and the affected queries were freshly reviewed using sheets with IDs above the images. Other batches were spot-checked, but individual visual judgments were not independently audited in full.
+
+\subsection{Controlled Cholec80 Review Ablation}
+We ran a matched four-condition ablation on a phase-stratified sample of 400 adapted-DINOv3 retrieval queries drawn across the 40 held-out operations. Each query uses the same query still and frozen top-five references across conditions: query still only; query still plus the five reference phase labels as text; query still plus the five reference stills with labels withheld; and the full query-plus-reference-images-and-labels condition. The reviewer request uses the fixed \texttt{gpt-6-luna} model identifier through Codex CLI, low reasoning effort, one fixed prompt and JSON response schema per condition, and three repeated calls per case. The CLI does not expose a temperature override; its default decoding configuration is therefore recorded with the CLI version rather than represented as a separately controlled parameter. We report mean exact phase accuracy across repeats, repeat spread, and paired differences against the adapted DINOv3 top-one phase using a 20,000-draw video-cluster bootstrap over the same held-out operations. Local still exports allow 385 sampled queries from all 40 operations; 15 are excluded because a query or required reference still is unavailable. All four conditions use the same eligible queries. The frame manifest records the source-frame offset and hashes, while the protocol manifest records prompts, schema, condition assignments, sample, model identifier, CLI version, repeats, and protocol hash.
+
+\subsection{Dense Phase Recognition}
+A separate one-prediction-per-second assay uses 86,304 training seconds and 98,194 held-out seconds. Its target is the phase at the last position of a causal 64-frame context, with padding at the beginning of a video. The recorded label rule maps source frame number $f$ to annotation row $25(f-1)$. Frozen-feature, class-balanced ridge probes were selected with five video-grouped folds on videos 1--40. The selected DINOv3 feature is patch-max pooled followed by a causal 64-frame mean; the selected VideoPrism feature uses mean pooling. Both use ridge regularization 1.0. This assay is distinct from the window-center retrieval task, and its probes are not a reproduction of SurgMotion's published attentive-probe protocol. The same selection protocol was applied to the dense SurgMotion bank: five video-grouped folds on videos 1--40 selected max pooling, ridge regularization 1.0, and balanced class weights by mean fold macro recall; the refitted probe scores 72.2\% accuracy (video-bootstrap 95\% CI 68.0--76.6), 73.4\% macro recall, and 65.4\% macro F1 on the 98,194 held-out seconds. SurgMotion dense features have also been used for raw-cosine and train-selected phase-adapted retrieval.
+
+\subsection{Dense SurgMotion Rank Adaptation}
+For dense retrieval we separately selected the feature pool and rank adjustment using five folds grouped by training video. Each fold's query videos were excluded from its reference bank. Candidates included mean, max, and concatenated mean--max feature pools; raw cosine; and cosine plus a class-balanced or unbalanced ridge phase score. The grid covered ridge regularization $\alpha\in\{0.01,0.1,1,10\}$ and score strength $\lambda\in\{0.03,0.1,0.3\}$. The selection key was mean fold macro phase recall, then top-1 accuracy, then top-five phase hit rate. The selected setting was max pooling, class-balanced ridge, $\alpha=0.1$, and $\lambda=0.03$. This head is trained on VID01--40 labels and its phase score is added to each dense bank item's cosine score according to that item's known training phase. Held-out VID41--80 labels are used only for final evaluation.
+
+\subsection{M2CAI16 Phase Queries}
+For M2CAI16-Workflow \cite{twinanda,ostler}, the MedStreamBench release contains 156 question-answer records across the 27 official training videos; of these, 95 use original annotations, 29 use hybrid labels, and 32 use generated labels. We evaluate only the 92 phase multiple-choice items and exclude the query video from the per-second reference bank. There are no questions for the official M2CAI16 test videos. DINOv3 features are single-frame; SurgMotion and VideoPrism features encode causal 64-s windows. This task has eight phases, including TrocarPlacement, and is separate from the seven-phase Cholec80 task.
+
+\subsection{M2CAI16 Frozen-Feature Phase Ensemble}
+We additionally evaluate direct phase classification on the same 92 items: for each query, small heads are trained on the official per-second phase annotations of the other 26 videos (leave-one-video-out, matching the retrieval protocol), so no query-video annotation enters training. Each head consumes frozen per-second features pooled over the question's retrospective context window (mean, max, and last-5-seconds pooling of DINOv3 class-token/patch pools and VideoPrism and SurgMotion mean/max, seven pools in total). Heads are closed-form ridge regressors on per-video Gram matrices, cosine class centroids, and nearest-second retrieval, combined by probability averaging. Ridge regularization is a fixed fraction (0.01) of the mean Gram diagonal; a grouped cross-validation grid over the training videos selected the same value, and the untuned setting reproduces the reported accuracy. Gold for every item is the phase annotation at the query second; the 53 closed-format items are also scored by exact choice. As with the retrieval evaluation, these are diagnostics on QA-covered training videos, not official test-set scores.
+
+\subsection{SSG-VQA Grounded Late Fusion}
+A third benchmark, SSG-VQA (citation TODO), provides 35,221 question--answer rows over Surgical Scene Graph annotations of 39 CholecT45 operations; the development split contains 7,252 rows from four held-out operations, and a 32,873-row test manifest is untouched. The base system is a 16-arm ensemble of frozen DINOv3 answer heads (64.7\% exact match). On top of it, a grounded late fusion resolves each question's target object against the per-second scene graph (reference-resolution semantics validated on name-answer rows: 98.6\% gold recall), pools frozen DINOv3 patch features inside the resolved boxes, and overrides the ensemble only where a colour head (81.4\% on development colour tuples versus a 30.6\% majority), a 14-way object-name classifier (60.6\% on held-out objects), or a frame-presence signal is sufficiently confident. The scene graph supplies object boxes only; colour attributes are absent from the graphs, so the pixel evidence is decided by the frozen features. All fusion weights were tuned on the same development split, and localization uses ground-truth graph boxes: a SurgSAM-2 automatic-mask variant without graph boxes failed its gates (it reduced at-location accuracy below the base ensemble), so the reported number is an oracle-localization upper bound rather than a deployable no-annotation score.
+
+
+\section{Results}
+\subsection{Window-Center Phase Retrieval}
+Table~\ref{tab:retrieval} reports the held-out window-center results. Selected DINOv3 has 81.7\% top-1 agreement and 81.6\% macro recall; its video-bootstrap 95\% confidence interval for top-1 is 78.6--84.9\%. VideoPrism and SurgMotion reach 71.0\% and 63.1\%, respectively. The paired selected top-1 differences are $-10.6$ percentage points (VideoPrism minus DINOv3; 95\% interval $-14.0$ to $-7.3$) and $-18.5$ points (SurgMotion minus DINOv3; $-23.9$ to $-13.5$). These results apply to this split, representation, and selection procedure; they do not imply a general ranking for all surgical tasks.
+
+\begin{table}[t]
+\caption{Phase retrieval on 1,515 held-out 64-s window centers. Percentages; selected ranking uses a training-fitted ridge phase score.}
+\label{tab:retrieval}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Encoder & Raw & Selected & Macro & Raw & Selected\\
+& top-1 & top-1 & recall & top-5 & top-5\\\midrule
+DINOv3-L & 62.4 & 81.7 & 81.6 & 92.1 & 85.1\\
+VideoPrism-L & 55.4 & 71.0 & 75.3 & 88.6 & 71.7\\
+SurgMotion-L & 51.6 & 63.1 & 68.0 & 76.8 & 66.5\\\bottomrule
+\end{tabular}}\end{table}
+
+The selected score raises top-1 agreement relative to raw cosine for all three encoders, while the top-5 phase hit rate falls. For DINOv3 it changes from 92.1\% to 85.1\%. A likely explanation is concentration of the ranked list on phases favored by the supervised head; the experiment does not establish the causal mechanism. Across classes, DINOv3 selected recall ranges from 69.7\% for gallbladder retraction (33 queries) to 90.4\% for clipping and cutting (104 queries). Unequal phase counts make macro recall useful alongside overall agreement.
+
+\begin{table*}[t]
+\caption{Per-phase recall for selected Cholec80 sparse retrieval. Test support is the number of window centers. Percentages.}
+\label{tab:chole_phase_recall}\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Phase & Support & DINOv3-L & SurgMotion-L & VideoPrism-L\\\midrule
+Preparation & 76 & 88.2 & 76.3 & 80.3\\
+Calot triangle dissection & 592 & 75.7 & 38.0 & 59.3\\
+Clipping and cutting & 104 & 90.4 & 58.7 & 87.5\\
+Gallbladder dissection & 535 & 87.1 & 84.3 & 78.7\\
+Gallbladder packaging & 63 & 82.5 & 84.1 & 93.7\\
+Cleaning and coagulation & 112 & 77.7 & 80.4 & 64.3\\
+Gallbladder retraction & 33 & 69.7 & 54.5 & 63.6\\\bottomrule
+\end{tabular}\end{table*}
+
+\subsection{Image-Assisted Review}
+The combined review correctly identified 1,145 of 1,515 phases (75.6\%; video-bootstrap 95\% interval 72.5--78.8\%), compared with 1,237 of 1,515 (81.7\%) for the frozen DINOv3 top-ranked reference. The paired difference is $-6.1$ percentage points (95\% video-bootstrap interval $-8.3$ to $-4.0$). Relative to the top-ranked reference, review turned 30 incorrect cases into correct cases and 122 correct cases into incorrect cases. The final 227-query batch alone scored 185/227 (81.5\%) versus 181/227 (79.7\%) for retrieval; this batch is the remainder of a sequential review and should not be interpreted as an independent prospectively designed experiment.
+
+The VideoPrism-assisted review correctly identified 1,073 of 1,515 phases (70.8\%; video-bootstrap 95\% interval 66.1--75.1\%), compared with 1,076 of 1,515 (71.0\%) for the VideoPrism top-ranked reference. The paired difference is $-0.20$ percentage points (95\% video-bootstrap interval $-0.69$ to $+0.26$). The review reproduced the top-ranked reference phase in 1,499 of 1,515 cases (98.9\%); it corrected four retrieval errors and changed seven correct retrievals into errors. The review therefore does not demonstrate improved phase agreement over returning that reference label.
+
+VideoPrism review agreement is 4.8 percentage points below the historical DINOv3 review (paired video-bootstrap interval $-7.9$ to $-1.6$), but the reviews were conducted in separate sequential batches with different reviewer sessions, prior use of the test cases, and no randomized or version-locked procedure. This comparison does not isolate an encoder effect.
+
+These historical reviews do not isolate the impact of reference images and labels. We therefore ran the controlled ablation on the same sampled query IDs in all four conditions. Across 385 eligible queries from all 40 held-out operations, query-only accuracy was 48.8\% (95\% video-bootstrap CI 41.8--55.4), query plus reference labels was 76.2\% (70.7--81.3), query plus reference images was 46.5\% (41.4--51.4), and the full condition was 75.0\% (70.0--79.7). The repeated-run spreads were 4.68, 2.08, 1.56, and 3.37 percentage points, respectively. Adapted DINOv3 top-1 retrieval reached 79.7\% (75.1--84.3) on these same queries.
+
+Against top-1 retrieval, the paired differences were $-30.9$ points for query-only (95\% CI $-37.1$ to $-25.1$), $-33.3$ for image-only ($-38.3$ to $-28.3$), $-3.6$ for labels-only ($-6.2$ to $-1.2$), and $-4.8$ for full ($-7.1$ to $-2.4$). Full exceeded query-only by 26.2 points (paired CI $+20.7$ to $+32.0$). Full also exceeded image-only by 28.5 points (CI $+24.0$ to $+32.9$), while labels-only and full differed by $-1.2$ points (CI $-3.9$ to $+1.4$). Thus, visible reference labels account for most of the gain: the image-only point estimate was slightly below query-only, and adding reference images to query plus labels did not measurably improve the labels-only condition. The experiment uses closed-set phase prediction and does not establish free-text factuality or clinical usefulness. Fifteen of the 400 sampled IDs lacked a query or required reference still and were excluded from all conditions; the included sample contains at least one query from each held-out operation.
+
+\input{review_ablation_table.tex}
+
+\subsection{Dense SurgMotion Retrieval and Image-Assisted Review}
+We reran the same 1,515 query centers using dense SurgMotion embeddings rather than the 1,329-window sparse bank. Every second from videos 1--40 (86,304 seconds) was eligible as a reference. The raw-cosine baseline uses mean pooling selected on the training videos and obtains 54.3\% top-1 retrieved-label accuracy (823/1,515; video-cluster bootstrap 95\% CI 49.6--59.1\%) and 55.1\% top-five plurality accuracy (835/1,515; CI 50.4--59.8\%). We then selected pooling and rank adaptation using five video-grouped folds on VID01--40 only. The selected configuration is max pooling with a class-balanced ridge phase score (regularization $\alpha=0.1$, score strength $0.03$) added to cosine similarity. It reaches 72.6\% top-1 accuracy (1,100/1,515; video-cluster bootstrap 95\% CI 68.7--76.7\%), a paired increase of 18.3 points over raw cosine (95\% video-bootstrap CI +14.5 to +22.4). This is supervised phase-adapted retrieval, not raw cosine.
+
+The image-assisted GPT-6 Luna review with adapted dense references achieved 68.9\% phase agreement (1,044/1,515; video-cluster bootstrap 95\% CI 65.2--72.7\%; macro phase recall 65.4\%). It was 3.7 points below the adapted top-1 retrieved phase (paired video-bootstrap 95\% CI $-5.8$ to $-1.9$; 33 cases corrected, 89 retrieval-correct cases changed to incorrect). The adapted-reference review is 18.6 points above the raw-cosine dense review (paired 95\% CI +14.2 to +23.3) and 5.3 points above the historical sparse-bank Luna review (paired 95\% CI +1.5 to +9.2). The raw-cosine review itself scored 50.3\% (762/1,515); it is a separate ranker/review condition. Comparisons between review sessions are exploratory because they were sequential, not randomized or version-locked. The single-frame review and unresolved source-frame offset remain limitations.
+
+\begin{table}[t]
+\caption{Dense SurgMotion retrieval and raw-cosine image-assisted phase agreement on the same 1,515 held-out window-center queries. Percentages.}
+\label{tab:dense_surgmotion_rag}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}\toprule
+Scoring route & Correct / 1,515 & Accuracy \\\midrule
+Dense raw-cosine top-1 phase & 823 & 54.3 \\
+Dense phase-adapted top-1 & 1,100 & 72.6 \\
+Dense raw-cosine top-five plurality & 835 & 55.1 \\
+GPT-6 Luna review, raw-cosine references & 762 & 50.3 \\
+GPT-6 Luna review, adapted references & 1,044 & 68.9 \\
+Prior sparse-bank Luna review & 963 & 63.6 \\\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{Dense Linear Probes}
+Table~\ref{tab:dense} presents the separate one-second recognition assay. For DINOv3, a linear ridge classifier was fit using only videos 1--40. Feature pooling (CLS, patch-mean, or patch-max, with or without a causal 64-s mean), regularization strength ($\alpha\in\{1,100\}$), and class weighting (uniform or balanced) were selected from 24 settings by five-fold cross-validation grouped by video; each fold held out eight complete videos. Selection used mean fold macro recall. The selected setting was patch-max pooling with a causal 64-s mean, $\alpha=1$, and balanced class weights. Its selected cross-validation means were 79.0\% accuracy and 79.4\% macro recall. The selected classifier was then refit on videos 1--40 and scored on videos 41--80, obtaining 76.5\% accuracy and 78.1\% macro recall on all 98,194 seconds. Because the same folds were used to select the best of 24 settings and summarize its cross-validation performance, those validation means may be optimistic; nested video-grouped cross-validation was not run. The artifacts record the final DINOv3 score and train-only setting selection, but videos 41--80 were also used in other exploratory retrieval and RAG analyses in this project, so they should not be described as a pristine project-wide test set. VideoPrism obtains 70.0\% accuracy under its separately selected frozen-feature probe. SurgMotion obtains 72.2\% (video-bootstrap 95\% CI 68.0--76.6) with max pooling, ridge regularization 1.0, and balanced class weights selected by the same grouped-fold macro-recall criterion. These are pooled per-second accuracies rather than averages of per-video accuracies; the video-bootstrap intervals reflect case-level resampling. Neither encoder's score is a direct comparison to the top-1 retrieval values, since the targets, temporal sampling, and scoring procedures differ.
+\begin{table}[t]
+\caption{One-prediction-per-second phase recognition on 98,194 held-out seconds. Percentages.}
+\label{tab:dense}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
+Encoder & Accuracy & 95\% CI & Macro recall & Macro F1\\
+& & accuracy & recall & F1\\\midrule
+DINOv3-L & 76.5 & 73.0--79.7 & 78.1 & 70.1\\
+VideoPrism-L & 70.0 & 65.9--73.8 & 73.1 & 64.9\\
+SurgMotion-L & 72.2 & 68.0--76.6 & 73.4 & 65.4\\\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{M2CAI16 Dense Retrieval and MedStreamBench Phase RAG}
+We evaluated dense per-second banks against 92 MedStreamBench phase questions from 25 M2CAI16-Workflow training videos. This QA release has no questions from the official 14-video test subset. The bank has 67,555 seconds per encoder; leave-one-video-out retrieval excludes the full query video. DINOv3 uses a single-frame CLS vector, while SurgMotion and VideoPrism use causal 64-s video features. These eight-phase results are diagnostics on QA-covered training videos, not official test-set scores.
+
+\begin{table}[t]
+\caption{M2CAI16 leave-one-video-out dense retrieval on 92 phase questions. Percentages.}
+\label{tab:m2cai_retrieval}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}\toprule
+Encoder / pool & Top-1 & Macro recall & Top-5 hit & Top-5 vote\\\midrule
+DINOv3 CLS & 62.0 & 72.4 & 80.4 & 57.6\\
+DINOv3 patch mean & 48.9 & 64.3 & 85.9 & 64.1\\
+DINOv3 patch max & 46.7 & 57.6 & 84.8 & 54.3\\
+SurgMotion mean & 72.8 & 56.5 & 73.9 & 72.8\\
+SurgMotion max & 73.9 & 57.9 & 82.6 & 70.7\\
+VideoPrism mean & 70.7 & 58.7 & 79.3 & 73.9\\
+VideoPrism max & 68.5 & 70.9 & 83.7 & 67.4\\\bottomrule
+\end{tabular}}\end{table}
+
+On the same 92 phase questions, separate Luna visual reviews scored 70.7\% for VideoPrism mean references (retrieval 70.7\%; paired difference 0.0 points, video-bootstrap 95\% CI $-4.5$ to $+4.3$), 75.0\% for SurgMotion mean references (retrieval 72.8\%; +2.2, CI $-3.4$ to $+8.3$), and 60.9\% for DINOv3 CLS references (retrieval 62.0\%; $-1.1$, CI $-16.7$ to $+15.6$). None establishes a visual-review gain. A nested five-fold video-grouped DINOv3 ridge diagnostic improves retrieval top-1 from 59.8\% to 79.3\% (+19.6 points; paired CI +4.1 to +35.6). Luna's separate review with fold-specific ridge references scores 62.0\%, 17.4 points below retrieval top-1 (paired CI $-28.3$ to $-5.6$; 4 wins, 20 losses, 68 ties). The ridge setting is chosen without its outer held-out videos, but the evaluation still uses only the QA-covered training subset. The raw-cosine and nested-CV ridge Luna reviews do not use identical reference-bank protocols.
+
+\subsection{M2CAI16 Frozen-Feature Phase Ensemble}
+Direct classification with the frozen-feature ensemble (leave-one-video-out heads on the official per-second annotations) reaches 85 of 92 items correct (92.4\% top-1; 50 of 53 closed items exact, 94.3\%), with the fixed untuned regularization reproducing the tuned result. Per-encoder ensembles score 90.2\% (DINOv3), 88.0\% (SurgMotion), and 82.6\% (VideoPrism). Every configuration exceeds the strongest retrieval route on the same items (73.9\% raw-cosine top-1; 79.3\% nested ridge diagnostic) and the majority-class annotation baseline (25.3\%). Per-phase recall is reported in Table~\ref{tab:m2cai_phase_recall}; the remaining errors concentrate in clipping and cutting (four of fourteen) and gallbladder dissection (two of eighteen), with small-support phases at or above two of three. The 92 questions cover 38 distinct query timestamps, so they are not 92 independent visual moments. Regularization was chosen as a fixed fraction of the mean Gram diagonal; a grouped cross-validation grid over the training videos selected the same value, and the untuned configuration reproduces the reported accuracy. These numbers remain leave-one-video-out diagnostics on QA-covered training videos; no official M2CAI16 test question exists.
+
+\begin{table}[t]
+\caption{Per-phase recall for the frozen-feature ensemble on the 92 M2CAI16 phase questions. Support is the number of questions whose gold phase is the row phase.}
+\label{tab:m2cai_phase_recall}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrr}\toprule
+Phase & Support & Ensemble recall\\\midrule
+TrocarPlacement & 35 & 1.00\\
+CalotTriangleDissection & 19 & 1.00\\
+ClippingCutting & 14 & 0.71\\
+GallbladderDissection & 18 & 0.89\\
+CleaningCoagulation & 3 & 0.67\\
+GallbladderRetraction & 3 & 1.00\\\bottomrule
+\end{tabular}}\end{table}
+
+\begin{table}[t]
+\caption{M2CAI16 phase QA, 92 leave-one-video-out questions: retrieval routes versus direct frozen-feature classification. Percentages.}
+\label{tab:m2cai_ensemble}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lr}\toprule
+Route & Top-1 \\\midrule
+Raw-cosine retrieval (best encoder/pool) & 73.9 \\
+Nested ridge-adjusted retrieval (DINOv3, diagnostic) & 79.3 \\
+GPT-6 Luna review, best references & 75.0 \\
+Majority-class annotation baseline & 25.3 \\\midrule
+Frozen-feature ensemble, VideoPrism-only & 82.6 \\
+Frozen-feature ensemble, SurgMotion-only & 88.0 \\
+Frozen-feature ensemble, DINOv3-only & 90.2 \\
+\textbf{Frozen-feature ensemble, all encoders} & \textbf{92.4} \\\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{SSG-VQA Grounded Late Fusion}
+Table~\ref{tab:ssg_fusion} reports the SSG-VQA development results (7,252 held-out rows over four operations). The grounded fusion lifts overall exact match from 64.7\% to 69.8\% (+367 rows). Gains concentrate where grounding supplies object-level evidence: colour-answer rows improve from 60.8\% to 71.9\% (1,463 rows), descriptor rows with resolvable references from 59.9\% to 72.6\% (1,061 rows), at-location rows from 45.0\% to 55.0\% (378 rows), and presence-list decoding from 36.9\% to 45.7\% (363 rows, blended with a name-classifier presence signal). Count and existence rows are unchanged: relational counting would require detection rather than candidate pooling, and relational existence would amount to reading answers from annotations, which the protocol excludes. Because localization uses ground-truth scene-graph boxes at inference, the 69.8\% figure is an upper bound for a deployable system; the SurgSAM-2 automatic-mask variant failed its gates, so the no-annotation deployable score remains the 64.7\% base ensemble.
+
+\begin{table}[t]
+\caption{SSG-VQA development exact match (7,252 rows, four held-out operations): 16-arm frozen-DINOv3 ensemble base versus grounded late fusion. Percentages.}
+\label{tab:ssg_fusion}\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Recipe & Presence & Count & Exist. & Other & Overall\\
+& (363) & (1,449) & (665) & (4,775) & (7,252)\\\midrule
+Base ensemble & 36.9 & 63.4 & 76.4 & 65.6 & 64.7 \\
++ grounded fusion & 45.7 & 63.4 & 76.4 & 72.6 & \textbf{69.8} \\\bottomrule
+\end{tabular}}\end{table}
+
+\section{Discussion and Limitations}
+The selected DINOv3 configuration performs best among the tested retrieval configurations. Because the ranking incorporates a supervised phase head and encoder-specific pooling, the finding reflects the complete selected configuration rather than a backbone-only comparison. The fall in top-5 phase coverage matters for retrieval-augmented systems: a ranking that produces a strong first label can expose the reviewer to a narrower set of phase alternatives.
+
+The proposed workflow remains an exploratory research prototype. The Cholec80 data represent one procedure and source domain; cross-hospital, cross-procedure, and prospective performance are untested. The data were obtained from a community re-upload, and the public source's provenance and timing must be checked against the official CAMMA release. A one-frame ($t$ versus $t+1$) staging ambiguity was quantified against the official per-frame annotations: 13 of 1,515 test windows (0.86\%) and 11 of 1,329 bank windows (0.83\%) have a phase boundary within one second of the window center, and re-scoring all six encoder configurations under either mapping moves top-1 agreement by at most 0.33 percentage points (selected DINOv3: $\pm 0.13$ points; audit in the released artifacts). The offset therefore cannot account for any reported comparison. The controlled review ablation uses single-frame snapshots from the community re-upload and a 385-query phase-stratified sample after still-availability exclusions. Reference labels are visible in the labels-only and full conditions. We did not test a blinded randomized presentation, free-text answer factuality, surgeon-assessed clinical relevance, robustness to retrieval errors, or latency. Sequential examination of held-out results and configuration changes can create optimism even though the retrieval selection was recorded as train-only. For the dense DINOv3 probe, the selected cross-validation score is not an unbiased estimate because the same five folds selected among 24 settings; nested video-grouped cross-validation is still needed. Although the dense probe's settings were selected on VID01--40 and its final predictions were generated for VID41--80, the latter videos were reused in other project analyses, limiting their status as a pristine project-wide test set. The M2CAI16 analysis covers timestamped questions from the official training subset only. The M2CAI16 ensemble trains heads on annotations of non-query videos and the SSG-VQA fusion tunes its weights on the reported development split; both are diagnostics rather than held-out test scores, and the SSG-VQA figure additionally assumes ground-truth graph-box localization whose automatic-mask replacement failed its acceptance gates. HeiCo-FOCUS visual question answering was examined separately and remains far below this range under visual-only and question-conditioned regression heads (32.0\% on its official held-out split), indicating that the grounded-fusion gains reported here depend on scene-graph localization and phase-style closed answer spaces.
+
+
+\section{Conclusion}
+Across 40 held-out Cholec80 operations, supervised ranking gave DINOv3 the highest first-reference phase agreement (81.7\%), although raw cosine ranking more often included a matching phase among its first five references. The M2CAI16 nested comparison also favored supervised DINOv3 retrieval. The controlled ablation shows that reference labels account for most of the reviewer gain: query-plus-labels reached 76.2\%, while query-plus-images reached 46.5\%; neither matched the 79.7\% top-1 retrieval baseline on this sample. Direct frozen-feature classification pushes the same M2CAI16 items to 92.4\% under leave-one-video-out validation, and grounded box-pooled fusion lifts SSG-VQA to 69.8\% on its development split; both extend the same principle --- frozen encoders plus small supervised heads --- from retrieval ranking to question answering, with the localization and split caveats stated above.
+
+\section*{Data and Reproducibility}
+The source code repository is available at \url{https://github.com/the3miaphysite3engineer3/surgiverse-ai}. This draft refers to locally archived selection files, per-query results, and frame provenance. Release of data, predictions, model access details, and scripts is subject to dataset and model terms and author approval. The frozen retrieval selection file reports SHA-256 \texttt{2356cd04}\allowbreak{}\texttt{8ac3e3f3}\allowbreak{}\texttt{2e512a18}\allowbreak{}\texttt{f61a05de}\allowbreak{}\texttt{afa46b4a}\allowbreak{}\texttt{9283991b}\allowbreak{}\texttt{4b51b1f5}\allowbreak{}\texttt{918297f5}\allowbreak{}. Dataset access, author affiliations, contributions, and submission venue should be confirmed before submission.
+
+\section*{Author TODOs Before Submission}
+\begingroup\footnotesize
+\textit{Draft planning section: the following items remain incomplete and should be resolved, revised, or explicitly scoped out before submission. Remove this section from the final manuscript.}
+\begin{enumerate}
+\item \textbf{Resolve frame alignment.} Resolved as quantified sensitivity 2026-11-28: 13/1,515 test and 11/1,329 bank windows have a phase boundary within 1 s of the center; re-scoring all configurations under either mapping moves top-1 by at most 0.33 percentage points (audit artifact released). The review itself was not re-run with corrected frames; the quantified bound replaces the rerun requirement for the retrieval claims.
+\item \textbf{Verify data provenance and coverage.} Obtain or verify the official CAMMA Cholec80 release and its terms, compare it with the community re-upload, and document annotation versions, exclusions, hashes, and permitted release of derived data.
+\item \textbf{Complete standard dense SurgMotion phase recognition.} Resolved 2026-11-21: the frozen-feature phase probe on videos 41--80 was trained and reported under the one-prediction-per-second protocol (72.2\% accuracy, CI 68.0--76.6; Table~\ref{tab:dense}). Distinguish it from reproducing SurgMotion's published attentive probe.
+\item \textbf{Estimate probe-selection optimism.} Run nested video-grouped cross-validation on VID01--40 for the DINOv3 dense ridge probe, with feature pooling, regularization, and class-weight selection confined to each inner training split. Report outer-fold metrics; retain VID41--80 only as a previously reused secondary evaluation, not a pristine project-wide test set.
+\item \textbf{Run controlled image and retrieval ablations.} Resolved 2026-11-28: four matched conditions on 385 eligible phase-stratified queries across all 40 held-out videos, three repeats, fixed model identifier/CLI/prompt/schema, video-cluster bootstrap against top-1 retrieval, and per-repeat spread are reported in Table~\ref{tab:review_ablation}. Blinded randomized presentation remains future work.
+\item \textbf{Add independent clinical and external evaluation.} Obtain blinded expert assessment of answer and reference relevance; evaluate an independent dataset or external institution if available. Report its procedure, split, label provenance, and any domain shift.
+\item \textbf{Freeze and publish reproducible materials.} Preserve the final manifests, split, selection files, source and model identifiers, code versions, prompts, predictions, confidence interval procedure, and environment. Confirm dataset and model licenses before sharing frames or checkpoints.
+\item \textbf{Complete manuscript and author checks.} Confirm author order, affiliations, contributions, corresponding author, funding and disclosures, ethics and data-use statements, venue-specific IEEE formatting, reference details, and coauthor approval. Replace exploratory results if reruns change them and remove this planning section before submission.
+\item \textbf{Add the SSG-VQA dataset citation.} The SSG-VQA subsection (grounded late fusion) names the Surgical Scene Graph question--answer corpus over CholecT45 but has no bibliography entry; add the dataset/creator citation and cite it at first mention.
+\end{enumerate}
+\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{twinanda} A. P. Twinanda, S. Shehata, D. Mutter, J. Marescaux, M. de Mathelin, and N. Padoy, ``EndoNet: A deep architecture for recognition tasks on laparoscopic videos,'' \emph{IEEE Trans. Med. Imaging}, vol. 36, no. 1, pp. 86--97, 2017, doi: 10.1109/TMI.2016.2593957.
+\bibitem{lewis} P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Advances in Neural Information Processing Systems}, vol. 33, 2020, pp. 9459--9474.
+\bibitem{dinov3} O. Sim\'eoni \emph{et al.}, ``DINOv3,'' arXiv:2508.10104, 2025. [Online]. Available: \url{https://arxiv.org/abs/2508.10104}
+\bibitem{videoprism} L. Zhao \emph{et al.}, ``VideoPrism: A foundational visual encoder for video understanding,'' in \emph{Proc. Int. Conf. Machine Learning}, 2024. [Online]. Available: \url{https://arxiv.org/abs/2402.13217}
+\bibitem{surgmotion} J. Wu \emph{et al.}, ``SurgMotion: A video-native foundation model for universal understanding of surgical videos,'' arXiv:2602.05638, 2026. [Online]. Available: \url{https://arxiv.org/abs/2602.05638}
+\bibitem{ostler} D. Ostler, M. Kranzfelder, R. Stauder, D. Wilhelm, H. Feussner, and A. Schneider, \textquotedblleft A centralized data acquisition framework for operating theatres,\textquotedblright{} in \emph{Proc. IEEE 17th Int. Conf. e-Health Networking, Applications and Services}, 2015.
+\bibitem{medstreambench} \textquotedblleft MedStreamBench: A time-aware benchmark for streaming and proactive medical video understanding,\textquotedblright{} arXiv:2607.01751, 2026. [Online]. Available: \url{https://arxiv.org/abs/2607.01751}
+\end{thebibliography}
+\end{document}

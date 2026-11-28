@@ -3,6 +3,10 @@
 Surgical video QA benchmarks and everything needed to reproduce the numbers in
 [`BENCHMARK_DATA_REPORT.md`](BENCHMARK_DATA_REPORT.md) (read that first).
 
+The frozen Cholec80 four-condition reviewer ablation, including repeat spread,
+video-bootstrap comparison to top-1 retrieval, cached responses, and run
+instructions, is documented in [`review-ablation/README.md`](review-ablation/README.md).
+
 ## Harnesses
 
 | File | What it does |

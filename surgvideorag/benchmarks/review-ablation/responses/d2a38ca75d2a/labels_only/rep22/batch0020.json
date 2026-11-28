@@ -1,0 +1,22 @@
+{
+ "protocol": "d2a38ca75d2a7a05e007eaee85d05f3366542053a7608ea656fc83920933e56e",
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "condition": "labels_only",
+ "repeat": 22,
+ "batch": 20,
+ "queries": [
+  "VID80|32",
+  "VID80|416",
+  "VID80|672",
+  "VID80|800",
+  "VID80|96"
+ ],
+ "phases": [
+  "Preparation",
+  "CalotTriangleDissection",
+  "CalotTriangleDissection",
+  "CalotTriangleDissection",
+  "CalotTriangleDissection"
+ ]
+}
