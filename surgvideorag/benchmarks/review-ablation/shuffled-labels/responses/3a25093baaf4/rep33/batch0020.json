@@ -1,0 +1,19 @@
+{
+  "condition": "shuffled_labels",
+  "repeat": 33,
+  "batch": 20,
+  "queries": [
+    "VID80|32",
+    "VID80|416",
+    "VID80|672",
+    "VID80|800",
+    "VID80|96"
+  ],
+  "phases": [
+    "GallbladderRetraction",
+    "GallbladderDissection",
+    "CalotTriangleDissection",
+    "ClippingCutting",
+    "GallbladderRetraction"
+  ]
+}

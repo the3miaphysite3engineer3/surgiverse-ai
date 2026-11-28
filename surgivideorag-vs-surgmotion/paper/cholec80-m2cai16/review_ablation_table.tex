@@ -1,5 +1,5 @@
 \begin{table}[t]
-\caption{Matched review ablation on 385 phase-stratified Cholec80 query centers across the 40 held-out operations. Percentages; intervals are 95\% video-cluster bootstrap. The frozen selected-DINOv3 top-five references are identical across conditions.}
+\caption{Matched review ablation on 385 phase-stratified Cholec80 query centers across the 40 held-out operations. Percentages; intervals are 95\% video-cluster bootstrap. The frozen selected-DINOv3 top-five references are identical across conditions; the control randomizes labels across reference slots.}
 \label{tab:review_ablation}\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrr}\toprule
 Condition & Top-1 & 95\% CI & Macro recall\\\midrule
@@ -8,6 +8,7 @@ Query only & 48.8 & 41.8--55.4 & 46.0\\
 Query + reference labels & 76.2 & 70.7--81.3 & 83.0\\
 Query + reference images & 46.5 & 41.4--51.4 & 45.0\\
 Query + images + labels & 75.0 & 70.0--79.7 & 80.5\\
+Query + shuffled reference labels & 40.4 & 36.4--44.4 & 41.6\\
 %G1 pass | G2 fail; protocol d2a38ca75d2a
 \bottomrule
 \end{tabular}

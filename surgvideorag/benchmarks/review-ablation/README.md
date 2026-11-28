@@ -1,48 +1,64 @@
-# Cholec80 / M2CAI16 review ablation
+# Controlled Cholec80 review ablation
 
-Frozen four-condition review experiment for `SurgiVideoRAG_Cholec80_M2CAI16`. All conditions share the same eligible queries and selected top-five references:
+This run evaluates four matched conditions on a phase-stratified sample selected
+with seed `20261128`. The manifest records the exact eligible query IDs and
+protocol hash. Local still coverage leaves 385 of the 400 sampled queries,
+spanning all 40 held-out operations; the same eligible set is used throughout.
 
-| Condition | Query still | Reference labels | Reference stills |
-|---|---:|---:|---:|
+| condition | query still | five reference labels | five reference stills |
+| --- | --- | --- | --- |
 | `query_only` | yes | no | no |
 | `labels_only` | yes | yes | no |
 | `image_only` | yes | no | yes |
 | `full` | yes | yes | yes |
 
-The completed protocol (`d2a38ca75d2a`) uses reviewer `gpt-6-luna`, Codex CLI `0.167.0-alpha.4.1`, low reasoning, a fixed prompt/schema and three repeats (11, 22, 33). The CLI does not expose a temperature setting; it used and records its default. There were 385 eligible queries from all 40 held-out operations (400 sampled; 15 excluded for missing query or reference stills) and 240 successful calls.
+The reviewer request fixes the model identifier (`gpt-6-luna`), Codex CLI
+version, low reasoning effort, condition-specific prompt, JSON schema, batch
+size (20 queries, at most 120 image attachments), and three repeats. The CLI
+does not expose a temperature override; its default decoding configuration is
+recorded in the manifest. The script hashes its source, prompts, schema,
+conditions, frame convention, batch plan, and sample IDs into the protocol
+identifier. Calls are cached by condition, repeat, and batch for safe resume.
 
-## Results
+## Scoring
 
-| Condition | Accuracy | 95% video-bootstrap CI | Repeat spread |
-|---|---:|---:|---:|
-| Query only | 48.83% | 41.77–55.38% | 4.68 pp |
-| Query + labels | 76.19% | 70.66–81.32% | 2.08 pp |
-| Query + images | 46.49% | 41.42–51.39% | 1.56 pp |
-| Full | 74.98% | 69.98–79.65% | 3.37 pp |
-| Adapted DINOv3 top-1 retrieval | 79.74% | 75.07–84.31% | — |
+Exact seven-phase accuracy is averaged over the three repeats. The report gives
+per-repeat accuracy and spread, agreement, and 95% video-cluster bootstrap
+intervals. Every condition is paired against the frozen adapted-DINOv3 top-1
+phase on the same query IDs, with the same video bootstrap. Paired differences
+against the full condition and the preregistered evidence gates are also
+reported.
 
-The full condition was 4.76 pp below top-1 (paired 95% CI −7.09 to −2.41 pp). Full exceeded image-only by 28.48 pp (24.00 to 32.94), while full and labels-only differed by −1.21 pp (−3.87 to 1.36). See [`REPORT.md`](REPORT.md) for paired estimates and preregistered gates.
+## Completed run
 
-## Reproduction and audit
+Protocol `d2a38ca75d2a` completed all 240 calls without failed batches. Mean
+accuracy across repeats was 48.83% for query-only, 76.19% for query plus
+labels, 46.49% for query plus images, and 74.98% for full. Repeat spreads
+were 4.68, 2.08, 1.56, and 3.37 percentage points, respectively. The matched
+top-1 retrieval baseline was 79.74%. The report contains the paired 95%
+video-bootstrap intervals for each condition versus top-1 and versus full.
 
-`ablation_manifest.json` records the sample, exact query IDs, protocol hash, model/CLI settings, decoding details, repeats and coverage. The cached call responses are under `responses/d2a38ca75d2a/`; `scores.json`, `per_query.csv`, and `REPORT.md` contain the analysis. `frames.json` records the frame metadata and hashes. No frame image pixels or underlying prediction dataset are included; those remain in the local data store and must be supplied to stage new reviewer calls.
+The full-minus-image-only difference was +28.48 points (95% CI +24.00 to
++32.94), so the preregistered 2-point equivalence gate did not pass. Full and
+labels-only differed by -1.21 points (95% CI -3.87 to +1.36), consistent with
+reference labels carrying most of the gain in this closed-set task.
 
-From the repository root, score the committed cached responses (Python dependencies are listed by the runner; `codex` must be on PATH for its version stamp):
+A follow-up shuffled-label control on the same 385 queries and reference images scored 40.35% (95% CI 36.38–44.37; 2.08 pp repeat spread), 34.63 pp below full (paired CI −39.37 to −29.60). Additional label-plurality, paired image-only/query-only, and excluded-query retrieval calculations are in [`ADDITIONAL_CONTROLS.md`](ADDITIONAL_CONTROLS.md). A blinded surgeon-rating protocol and blank data template are prepared in `surgeon-ratings/`; ratings have not been collected.
+
+## Run
+
+The run uses the locally staged frame set at the corrected, recorded
+`source_frame_number = second + 1` convention. Some required stills are absent
+from local exports, so this protocol explicitly allows missing frames and
+freezes the eligible subset in the manifest.
 
 ```sh
-python surgvideorag/benchmarks/review-ablation/run_cholec80_review_ablation.py \
-  --score --reps 20000 \
-  --out surgvideorag/benchmarks/review-ablation
+python tools/run_cholec80_review_ablation.py --dry-run --sample 400 --seed 20261128 --batch 20 --frames results/paper-benchmark/review-ablation/frames
+python tools/run_cholec80_review_ablation.py --run --allow-missing --sample 400 --seed 20261128 --batch 20 --frames results/paper-benchmark/review-ablation/frames
+python tools/run_cholec80_review_ablation.py --score --reps 20000 --latex results/paper-benchmark/ssg-vqa/colour-box-head-kaggle/output/paper/review_ablation_table.tex
 ```
 
-To stage a new run, supply the private/local `predictions.jsonl` and matching frame directory explicitly:
-
-```sh
-python surgvideorag/benchmarks/review-ablation/run_cholec80_review_ablation.py \
-  --predictions /path/to/predictions.jsonl \
-  --frames /path/to/frames \
-  --out /path/to/run-artifacts \
-  --dry-run --sample 400 --seed 20261128 --batch 20
-```
-
-Add `--run --allow-missing` to execute calls once staged. The eligible subset and protocol hash are frozen by the generated manifest. `stills_request.json` describes all required still IDs, while `missing_frames.json` records the unavailable stills for the completed run.
+The final artifacts are `ablation_manifest.json`, cached JSON responses,
+`scores.json`, `per_query.csv`, and `REPORT.md`. `stills_request.json` records
+all query and reference IDs needed to stage the full 1,515-query population if
+the missing source frames become available.

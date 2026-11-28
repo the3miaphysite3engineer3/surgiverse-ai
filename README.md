@@ -19,7 +19,7 @@ fine-tuning. Full analysis:
 |---|---|
 | [`surgvideorag/`](surgvideorag/README.md) | **The benchmark + data project.** Visual/text benchmark harnesses, ingest scripts, Supabase schema, notebooks, paper docs |
 | [`surgvideorag/benchmarks/`](surgvideorag/benchmarks/README.md) | Benchmark harnesses (v1-v6), judges, result sets, oracle + template analyses. **Start here for the eval results** |
-| [`surgvideorag/benchmarks/review-ablation/`](surgvideorag/benchmarks/review-ablation/README.md) | Frozen four-condition Cholec80 review ablation, repeated-run results, cached responses and reproduction instructions |
+| [`surgvideorag/benchmarks/review-ablation/`](surgvideorag/benchmarks/review-ablation/README.md) | Frozen and shuffled-label Cholec80 review ablations, calculation-only controls, repeated-run results, cached responses, and a draft surgeon-rating protocol |
 | [`surgivideorag-vs-surgmotion/paper/cholec80-m2cai16/`](surgivideorag-vs-surgmotion/paper/cholec80-m2cai16/README.md) | Updated Cholec80/M2CAI16 manuscript, ablation table and compiled PDF |
 | `surgvideorag/scripts/` | Caption rewrite via SovereignEG, CholecT45 ingest, Supabase migration |
 | `surgvideorag/supabase/` | Schema + cutover SQL for the `embeddings` vector store |
