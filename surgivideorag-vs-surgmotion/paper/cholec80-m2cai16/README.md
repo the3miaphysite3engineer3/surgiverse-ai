@@ -1,5 +1,5 @@
-# Cholec80 / M2CAI16 paper
+# SurgiVideoRAG paper
 
-This folder contains the updated manuscript, its included review-ablation table, and the compiled PDF.
+The current retrieval and visual question answering draft includes the [LaTeX source](draft/surgvideorag.tex), [bibliography](draft/refs.bib), and [compiled PDF](draft/surgvideorag.pdf). To rebuild it, run `tectonic surgvideorag.tex` from the `draft/` directory.
 
-Build from this directory with `tectonic SurgiVideoRAG_Cholec80_M2CAI16.tex` (Tectonic must be installed). The ablation data and run protocol are in [`surgvideorag/benchmarks/review-ablation/`](../../../surgvideorag/benchmarks/review-ablation/README.md).
+The earlier Cholec80 / M2CAI16 manuscript and its review ablation table are in this directory. The [benchmark folder](../../../surgvideorag/benchmarks/review-ablation/README.md) contains the ablation results and run protocol.
